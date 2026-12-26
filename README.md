@@ -93,11 +93,11 @@ The exact templates and update rules are in
 This repository is a Codex plugin root. The manifest lives at
 `.codex-plugin/plugin.json` and points Codex at the `skills/` directory.
 
-For local development, register the repository as a local plugin marketplace
-and install the plugin from it:
+Install the plugin from the GitHub repository by registering it as a remote
+plugin marketplace:
 
 ```bash
-codex plugin marketplace add /absolute/path/to/qstack
+codex plugin marketplace add papermango/qstack --ref main
 codex plugin add qstack@qstack
 ```
 
