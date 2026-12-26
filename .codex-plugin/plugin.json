@@ -1,0 +1,41 @@
+{
+  "name": "qstack",
+  "version": "0.1.0",
+  "description": "A compressed SDLC for side projects and experiments: vision, design, build, review, and deploy with AI-efficient execution.",
+  "author": {
+    "name": "QStack"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "side project",
+    "experiment",
+    "prototype",
+    "sdlc",
+    "vision",
+    "design",
+    "build",
+    "review",
+    "deploy",
+    "ai delegation",
+    "cache"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "QStack",
+    "shortDescription": "Compressed SDLC for side projects",
+    "longDescription": "A low-ceremony build loop for side projects, experiments, and small tools. QStack clarifies a scoped vision, writes a technical design, builds in testable increments, runs automated checks plus a human feedback loop, and finishes with light deploy guidance.",
+    "developerName": "QStack",
+    "category": "Engineering",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Start a QStack loop for my side project idea.",
+      "Review what I just built and run it locally.",
+      "Turn my approved vision into a design."
+    ],
+    "brandColor": "#0F766E"
+  }
+}

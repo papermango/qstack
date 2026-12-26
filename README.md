@@ -1,0 +1,148 @@
+# QStack
+
+QStack is a plugin of skills for side projects, experiments, and other small
+things that do not need full engineering oversight but should still be smart
+about code volume and easy to maintain and update.
+
+It compresses a normal SDLC into a loop:
+
+```text
+vision -> design -> build -> review -> deploy
+    ^        ^                  |
+    |        +-- small changes -+
+    +------------ scope changes -+
+```
+
+The loop runs from review back to design for small technical changes, and back
+to vision when feedback changes the goal or scope.
+
+## Principles
+
+- **Scoped, not bureaucratic.** No user stories and no formal QA process. Each
+  idea still gets a short vision that clarifies intent, desire, boundaries,
+  non-goals, and a definition of done.
+- **Design before build.** The design phase turns the approved vision into a
+  technical design that says exactly how the thing will be built.
+- **Small code volume.** Prefer simple abstractions, boring patterns, and the
+  smallest amount of code that makes the idea run. Avoid gold-plating.
+- **Review is automated plus human.** Unit tests and linting are the automated
+  side and should be reasonably comprehensive. The human side is feedback and
+  direction, not formal QA unless it is genuinely required.
+- **Make it run during review.** Review should run or deploy the app, or hand
+  the human exact commands to see it run locally.
+- **Deploy stays light.** Deployment varies too much per project, so this phase
+  is deliberately small. Usually it is a merge into a feature or main branch.
+- **Use AI efficiently.** Maximize cache hits, keep canonical artifacts small
+  and stable, and delegate mechanical build work to smaller models or scoped
+  subagents.
+
+See [assets/principles.md](assets/principles.md) for the full operating
+principles.
+
+## Layout
+
+```text
+qstack/
+├── commands/
+│   └── agent-q.md          # /agent-q lifecycle kickoff command
+├── .codex-plugin/
+│   └── plugin.json          # Codex plugin manifest
+├── assets/
+│   ├── ai-usage.md          # cache and delegation guidance
+│   ├── artifacts.md         # artifact conventions and templates
+│   ├── model-selection.md   # provider-specific main and subagent models
+│   └── principles.md        # detailed loop principles
+├── skills/
+│   ├── qstack/              # entry point, loop router, and stage dispatch policy
+│   ├── qstack-dispatch/     # scoped subagent dispatch and model routing
+│   ├── qstack-vision/       # main-agent scoped intent and boundaries
+│   ├── qstack-design/       # technical design document, inline or via subagent
+│   ├── qstack-build/        # main-agent orchestration plus build subagents
+│   ├── qstack-review/       # fresh-context subagent plus human feedback
+│   └── qstack-deploy/       # main-agent project handoff
+└── README.md
+```
+
+## Skills
+
+| Skill | Use it to |
+| --- | --- |
+| `qstack` | Start or continue the compressed loop and apply the stage dispatch policy. |
+| `qstack-dispatch` | Launch scoped subagents with the right model and write boundaries. |
+| `qstack-vision` | Clarify intent, desire, and scope boundaries in the main agent. |
+| `qstack-design` | Turn an approved vision into a technical design document inline or via subagents. |
+| `qstack-build` | Orchestrate implementation and dispatch build subagents. |
+| `qstack-review` | Run fresh-context checks and collect human direction. |
+| `qstack-deploy` | Merge or hand off the finished project in the main agent. |
+
+## Artifacts
+
+QStack keeps process overhead low by using a small set of persistent Markdown
+artifacts:
+
+- `docs/vision.md` - scoped idea and boundaries.
+- `docs/design.md` - the technical design.
+- `docs/review-notes.md` - review feedback and decisions, appended over time.
+- `README.md` - how to run the project, kept current during build and review.
+
+The exact templates and update rules are in
+[assets/artifacts.md](assets/artifacts.md).
+
+## Using the plugin
+
+This repository is a Codex plugin root. The manifest lives at
+`.codex-plugin/plugin.json` and points Codex at the `skills/` directory.
+
+For local development, register the repository as a local plugin marketplace
+and install the plugin from it:
+
+```bash
+codex plugin marketplace add /absolute/path/to/qstack
+codex plugin add qstack@qstack
+```
+
+When the plugin is installed, start a new session and invoke `qstack` or one of
+the phase skills directly. A typical first prompt is:
+
+```text
+Use qstack to start a small project for ...
+```
+
+Or kick off the whole lifecycle with the slash command:
+
+```text
+/agent-q build me a navbar for my website
+```
+
+Each phase can also be used on its own when only that phase needs attention.
+
+## Development
+
+Validate the skill frontmatter after editing any `SKILL.md`. The examples below
+assume the skill-creator skill is installed under the default Codex skills
+directory:
+
+```bash
+VALIDATOR="${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py"
+
+python3 "$VALIDATOR" skills/qstack
+python3 "$VALIDATOR" skills/qstack-vision
+python3 "$VALIDATOR" skills/qstack-design
+python3 "$VALIDATOR" skills/qstack-build
+python3 "$VALIDATOR" skills/qstack-review
+python3 "$VALIDATOR" skills/qstack-deploy
+```
+
+Keep the shared principles in `assets/` and the per-phase instructions in
+each `skills/*/SKILL.md`. Add references or scripts only when a specific phase
+actually needs them.
+
+## Status
+
+This is the initial scaffold. The phase skills are usable starting points with
+the core principles wired in, but they are intentionally light. Tighten the
+per-phase instructions as you use the loop and find where it needs more detail.
+
+## License
+
+[Apache-2.0](LICENSE)

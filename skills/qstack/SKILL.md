@@ -1,0 +1,68 @@
+---
+name: qstack
+description: Run QStack's compressed vision -> design -> build -> review -> deploy loop for side projects, experiments, and small tools. Use to start a new build or decide how to continue an existing one.
+---
+
+# QStack
+
+QStack is a low-ceremony build loop for side projects and experiments. It
+intentionally skips user stories and formal QA, but keeps enough scope and
+verification that the work stays understandable and maintainable.
+
+Read the shared guidance before starting:
+
+- [principles](../../assets/principles.md)
+- [artifacts](../../assets/artifacts.md)
+- [ai-usage](../../assets/ai-usage.md)
+- [model-selection](../../assets/model-selection.md)
+- [qstack-dispatch](../qstack-dispatch/SKILL.md)
+
+## Loop
+
+```text
+vision -> design -> build -> review -> deploy
+```
+
+- `qstack-vision`: clarify intent, desire, boundaries, and non-goals.
+- `qstack-design`: write the technical design document.
+- `qstack-build`: implement the design in small, tested increments.
+- `qstack-review`: run automated checks, make it run, and ask the human for
+  direction.
+- `qstack-deploy`: merge or hand off the project.
+
+## Stage dispatch
+
+- **Vision:** run in the main agent. Do not dispatch a subagent.
+- **Design:** run in the main agent when the design is sufficiently small.
+  Otherwise use `qstack-dispatch` to launch a design subagent and a fresh
+  review subagent.
+- **Build:** the main agent orchestrates. Dispatch build subagents for
+  mechanical or parallel work.
+- **Review:** run in a fresh review subagent unless the build was so small that
+  the build subagent can review its own work.
+- **Deploy:** run in the main agent. Do not dispatch a subagent.
+
+When design is not small, ask the user whether they want to apply EGM to the
+design doc. If they opt in, run `docs/design.md` through the available EGM
+plugin or skill before asking for approval. If EGM is not available, say so
+and continue with the normal QStack review.
+
+## Routing
+
+From review, choose the smallest useful change:
+
+- small or technical correction -> `qstack-design`;
+- scope or product-direction change -> `qstack-vision`;
+- satisfied with the result -> `qstack-deploy`.
+
+Start with `qstack-vision` for a new idea. Invoke individual phase skills when
+only that phase needs attention.
+
+## Working rules
+
+- Keep artifacts in the paths defined by
+  [artifacts](../../assets/artifacts.md).
+- Get explicit human approval before moving from vision to design and before
+  leaving review for deploy.
+- Do not add process the current project does not need.
+- Prefer small diffs and simple code over completeness for its own sake.

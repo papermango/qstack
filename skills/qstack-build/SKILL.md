@@ -1,0 +1,56 @@
+---
+name: qstack-build
+description: Implement an approved QStack design in small, testable increments. Use after the design is ready, and prefer cache-friendly edits plus scoped delegation for mechanical work.
+---
+
+# QStack Build
+
+Implement `docs/design.md` in small increments. Do not re-plan the project in
+chat; keep the design as the source of truth.
+
+## Orchestration
+
+- The main agent owns build orchestration and integration.
+- Dispatch build subagents for mechanical or parallel work using
+  `qstack-dispatch`.
+- Give each build subagent a disjoint write scope and exact input/output paths.
+- Do not dispatch the whole build as one opaque subagent unless the scope is
+  naturally isolated.
+
+## Increment loop
+
+For each implementation step:
+
+1. Choose the smallest coherent slice from the design.
+2. Implement it with the fewest files and abstractions needed.
+3. Add focused unit tests for the behavior in that slice.
+4. Run the narrowest test first, then lint.
+5. Run or build the app to confirm the slice still works.
+6. Update `README.md` and `docs/design.md` only when the implementation changed
+   a command, interface, or planned step.
+
+## Testing
+
+- Tests should be reasonably comprehensive for the current increment, not
+  exhaustive.
+- Cover the happy path and the important edge cases.
+- Do not add test scaffolding that is larger than the code it protects.
+
+## AI efficiency
+
+- Follow [ai-usage](../../assets/ai-usage.md).
+- Delegate boilerplate, file discovery, tests, lint fixes, and simple refactors
+  to smaller models or scoped subagents.
+- Give each delegated task exact paths, a bounded scope, and a clear expected
+  output.
+- Keep parallel workers on disjoint files.
+
+## Routing
+
+- Increment complete -> continue to the next step.
+- All steps complete -> `qstack-review`.
+- Implementation reveals a flawed design -> stop and route to
+  `qstack-design`.
+
+Do not add unplanned features. If a useful idea appears, write it in
+`docs/review-notes.md` for review rather than building it silently.
