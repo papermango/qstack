@@ -11,7 +11,9 @@ vision -> design -> build -> review -> deploy
 ```
 
 - **Vision** clarifies intent, desire, and boundaries.
-- **Design** turns that vision into a technical design.
+- **Design** turns the human-approved vision into a technical design. Vision
+  and design are explicit human gates: approve vision before design starts,
+  and approve design before build starts.
 - **Build** implements the design in small, testable increments.
 - **Review** runs automated checks and asks the human for direction.
 - **Deploy** is a light, project-specific handoff.
@@ -35,6 +37,13 @@ Instead, produce a short vision that records:
 - the main risks or unknowns.
 
 The point is a defined and scoped idea, not a requirements document.
+
+## Feature docs
+
+Create `agent-docs/` in the target repository and put each feature's vision,
+design, review notes, and other QStack documentation in a subfolder named with
+a stable feature slug. Reuse the same subfolder for later enhancements and
+bugfixes to the same feature.
 
 ## Design before build
 

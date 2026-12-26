@@ -1,6 +1,6 @@
 {
   "name": "qstack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A compressed SDLC for side projects and experiments: vision, design, build, review, and deploy with AI-efficient execution.",
   "author": {
     "name": "QStack"

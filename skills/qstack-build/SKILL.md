@@ -1,12 +1,16 @@
 ---
 name: qstack-build
-description: Implement an approved QStack design in small, testable increments. Use after the design is ready, and prefer cache-friendly edits plus scoped delegation for mechanical work.
+description: Implement an explicitly approved QStack design in small, testable increments. Use only after the design gate passes, and prefer cache-friendly edits plus scoped delegation for mechanical work.
 ---
 
 # QStack Build
 
-Implement `docs/design.md` in small increments. Do not re-plan the project in
-chat; keep the design as the source of truth.
+Implement the feature's explicitly approved
+`agent-docs/<feature-slug>/design.md` in small increments. Do not re-plan the
+project in chat; keep the design as the source of truth.
+
+Before building, verify that the human explicitly approved the design. If that
+gate has not passed, stop and route to `qstack-design`.
 
 ## Orchestration
 
@@ -26,7 +30,7 @@ For each implementation step:
 3. Add focused unit tests for the behavior in that slice.
 4. Run the narrowest test first, then lint.
 5. Run or build the app to confirm the slice still works.
-6. Update `README.md` and `docs/design.md` only when the implementation changed
+6. Update `README.md` and the feature's `design.md` only when the implementation changed
    a command, interface, or planned step.
 
 ## Testing
@@ -53,4 +57,4 @@ For each implementation step:
   `qstack-design`.
 
 Do not add unplanned features. If a useful idea appears, write it in
-`docs/review-notes.md` for review rather than building it silently.
+the feature's `review-notes.md` for review rather than building it silently.

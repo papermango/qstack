@@ -16,7 +16,7 @@ the main thread.
 3. Give the subagent a bounded task:
    - the exact skill or prompt to run;
    - the working directory;
-   - the input artifacts, such as `docs/vision.md` or `docs/design.md`;
+   - the input artifacts, such as the feature's `vision.md` or `design.md`;
    - the exact output path and expected format;
    - the files or directories it may write.
 4. Dispatch with the subagent tool available in the current environment.

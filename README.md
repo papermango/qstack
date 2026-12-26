@@ -21,8 +21,10 @@ to vision when feedback changes the goal or scope.
 - **Scoped, not bureaucratic.** No user stories and no formal QA process. Each
   idea still gets a short vision that clarifies intent, desire, boundaries,
   non-goals, and a definition of done.
-- **Design before build.** The design phase turns the approved vision into a
-  technical design that says exactly how the thing will be built.
+- **Human-gated design.** The vision must be approved before design starts, and
+  the design must be approved before build starts. The design phase then turns
+  the approved vision into a technical design that says exactly how the thing
+  will be built.
 - **Small code volume.** Prefer simple abstractions, boring patterns, and the
   smallest amount of code that makes the idea run. Avoid gold-plating.
 - **Review is automated plus human.** Unit tests and linting are the automated
@@ -70,7 +72,7 @@ qstack/
 | `qstack` | Start or continue the compressed loop and apply the stage dispatch policy. |
 | `qstack-dispatch` | Launch scoped subagents with the right model and write boundaries. |
 | `qstack-vision` | Clarify intent, desire, and scope boundaries in the main agent. |
-| `qstack-design` | Turn an approved vision into a technical design document inline or via subagents. |
+| `qstack-design` | Turn an explicitly approved vision into a technical design document inline or via subagents. |
 | `qstack-build` | Orchestrate implementation and dispatch build subagents. |
 | `qstack-review` | Run fresh-context checks and collect human direction. |
 | `qstack-deploy` | Merge or hand off the finished project in the main agent. |
@@ -78,12 +80,16 @@ qstack/
 ## Artifacts
 
 QStack keeps process overhead low by using a small set of persistent Markdown
-artifacts:
+artifacts organized by feature:
 
-- `docs/vision.md` - scoped idea and boundaries.
-- `docs/design.md` - the technical design.
-- `docs/review-notes.md` - review feedback and decisions, appended over time.
+- `agent-docs/<feature-slug>/vision.md` - scoped idea and boundaries.
+- `agent-docs/<feature-slug>/design.md` - the technical design.
+- `agent-docs/<feature-slug>/review-notes.md` - review feedback and decisions,
+  appended over time.
 - `README.md` - how to run the project, kept current during build and review.
+
+Each feature gets its own `agent-docs` subfolder in the repository QStack works
+in. Later enhancements and bugfixes to that feature use the same subfolder.
 
 The exact templates and update rules are in
 [assets/artifacts.md](assets/artifacts.md).

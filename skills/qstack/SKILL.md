@@ -1,6 +1,6 @@
 ---
 name: qstack
-description: Run QStack's compressed vision -> design -> build -> review -> deploy loop for side projects, experiments, and small tools. Use to start a new build or decide how to continue an existing one.
+description: Run QStack's compressed vision - design - build - review - deploy loop for side projects, experiments, and small tools. Use to start a new build or decide how to continue an existing one.
 ---
 
 # QStack
@@ -30,6 +30,21 @@ vision -> design -> build -> review -> deploy
   direction.
 - `qstack-deploy`: merge or hand off the project.
 
+## Feature docs
+
+QStack works against the repository selected for the task and creates
+`agent-docs/` in that repository's root. Each feature gets a stable kebab-case
+subfolder, for example `agent-docs/dark-mode/`. Keep that feature's `vision.md`,
+`design.md`, and `review-notes.md` in the same subfolder across the initial
+build, enhancements, and bugfixes.
+
+If the feature slug or target repository is unclear, ask the human before
+creating documentation. Do not invent a different docs convention.
+
+For an enhancement or bugfix, look for the existing feature subfolder before
+creating a new one. Ask only if the docs do not make its feature ownership
+clear.
+
 ## Stage dispatch
 
 - **Vision:** run in the main agent. Do not dispatch a subagent.
@@ -43,9 +58,21 @@ vision -> design -> build -> review -> deploy
 - **Deploy:** run in the main agent. Do not dispatch a subagent.
 
 When design is not small, ask the user whether they want to apply EGM to the
-design doc. If they opt in, run `docs/design.md` through the available EGM
-plugin or skill before asking for approval. If EGM is not available, say so
-and continue with the normal QStack review.
+feature's design doc. If they opt in, run that `design.md` through the
+available EGM plugin or skill before asking for approval. If EGM is not
+available, say so and continue with the normal QStack review.
+
+## Gates
+
+- Vision gate: the human must explicitly approve the scoped vision before any
+  design work starts.
+- Design gate: the human must explicitly approve the completed design before
+  any build or implementation work starts, including dispatched build work.
+- Treat ambiguous responses as not approved. Ask for a clear approval or for
+  changes.
+- Approval of one gate does not approve the next. If review sends work back to
+  vision or design, require the corresponding approval again before moving
+  forward.
 
 ## Routing
 
@@ -62,7 +89,7 @@ only that phase needs attention.
 
 - Keep artifacts in the paths defined by
   [artifacts](../../assets/artifacts.md).
-- Get explicit human approval before moving from vision to design and before
+- Respect the vision and design gates and get explicit human approval before
   leaving review for deploy.
 - Do not add process the current project does not need.
 - Prefer small diffs and simple code over completeness for its own sake.

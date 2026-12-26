@@ -14,7 +14,8 @@ Deploy is main-agent work. Do not dispatch a subagent.
 
 ## Process
 
-1. Read `README.md` and `docs/design.md` for any project-specific deploy steps.
+1. Read `README.md` and the feature's `agent-docs/<feature-slug>/design.md`
+   for any project-specific deploy steps.
 2. Determine the actual handoff. For most small projects this is merging the
    feature branch into the target feature or main branch.
 3. Run any project-specific checks that must pass before the handoff.
@@ -34,5 +35,5 @@ Deploy is main-agent work. Do not dispatch a subagent.
 - A failure here is usually a build or review problem, not a new deploy
   framework. Route back to `qstack-review` with the specific failure.
 
-Keep the deploy record in `docs/review-notes.md` when the human wants a note of
-how the project was handed off.
+Keep the deploy record in the feature's `review-notes.md` when the human wants
+a note of how the project was handed off.

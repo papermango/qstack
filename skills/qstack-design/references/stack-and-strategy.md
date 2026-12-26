@@ -58,7 +58,8 @@ When a stack is not obvious:
 - match the language and tooling already present in the repo;
 - prefer the stack the human can run and deploy most easily;
 - keep the number of languages and package managers low;
-- record the exact package-manager command and lockfile in `docs/design.md`.
+- record the exact package-manager command and lockfile in the feature's
+  `design.md`.
 
 ## Package selection checklist
 
@@ -85,7 +86,7 @@ Do not:
 
 ## Output
 
-In `docs/design.md`, the design should state:
+In the feature's `design.md`, the design should state:
 
 - the recommended implementation strategy;
 - the recommended stack and why it fits this project;
