@@ -14,7 +14,7 @@ The user invoked this command with: $ARGUMENTS
 
 ## Workflow
 
-1. Read `../skills/qstack/SKILL.md` and apply its stage dispatch policy.
+1. Load the `qstack` skill and apply its stage dispatch policy.
 2. Treat `$ARGUMENTS` as the seed task or idea. If the intended repo, target
    project, or output is unclear, ask only the questions needed to start.
 3. Run `qstack-vision` in the main agent and write `docs/vision.md`. Ask the

@@ -116,6 +116,61 @@ Or kick off the whole lifecycle with the slash command:
 
 Each phase can also be used on its own when only that phase needs attention.
 
+## Installing in OpenCode
+
+Run this one-liner from your terminal:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/papermango/qstack/main/scripts/install-opencode.sh | sh
+```
+
+The script clones the repository as an OpenCode skills source so the shared
+assets stay resolvable. If it is already installed, the script updates the
+clone and refreshes the command.
+
+To install manually instead, clone the repository into the OpenCode skills
+directory:
+
+```bash
+git clone https://github.com/papermango/qstack.git \
+  ~/.config/opencode/skills/qstack
+```
+
+To install the kickoff command, copy it into OpenCode's global command
+directory:
+
+```bash
+mkdir -p ~/.config/opencode/commands
+cp ~/.config/opencode/skills/qstack/commands/agent-q.md \
+  ~/.config/opencode/commands/agent-q.md
+```
+
+Start a new OpenCode session and invoke the `qstack` skill or one of the phase
+skills directly. You can mention the skill ID explicitly with `@qstack`. For the
+full lifecycle, use:
+
+```text
+/agent-q build me a navbar for my website
+```
+
+For a single project instead of a global install, clone the repository next to
+that project, copy the command into `.opencode/commands/`, and add the clone as
+an explicit skills source. The `skills` config entry is not needed for the
+global install:
+
+```bash
+git clone https://github.com/papermango/qstack.git ../qstack
+mkdir -p .opencode/commands
+cp ../qstack/commands/agent-q.md .opencode/commands/agent-q.md
+```
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["../qstack"]
+}
+```
+
 ## Development
 
 Validate the skill frontmatter after editing any `SKILL.md`. The examples below
