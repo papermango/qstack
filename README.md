@@ -41,6 +41,11 @@ to vision when feedback changes the goal or scope.
 See [assets/principles.md](assets/principles.md) for the full operating
 principles.
 
+For Git repositories, QStack automatically uses short-lived feature branches
+and isolated task worktrees for parallel work, then safely removes its own
+merged branches and worktrees. See
+[assets/git-workflow.md](assets/git-workflow.md) for the policy.
+
 ## Layout
 
 ```text
@@ -52,6 +57,7 @@ qstack/
 ├── assets/
 │   ├── ai-usage.md          # cache and delegation guidance
 │   ├── artifacts.md         # artifact conventions and templates
+│   ├── git-workflow.md      # feature/task branches and safe cleanup
 │   ├── model-selection.md   # provider-specific main and subagent models
 │   └── principles.md        # detailed loop principles
 ├── skills/
@@ -194,9 +200,9 @@ python3 "$VALIDATOR" skills/qstack-review
 python3 "$VALIDATOR" skills/qstack-deploy
 ```
 
-Keep the shared principles in `assets/` and the per-phase instructions in
-each `skills/*/SKILL.md`. Add references or scripts only when a specific phase
-actually needs them.
+Keep the shared principles and Git workflow in `assets/` and the per-phase
+instructions in each `skills/*/SKILL.md`. Add references or scripts only when
+a specific phase actually needs them.
 
 ## Status
 

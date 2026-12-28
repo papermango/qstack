@@ -20,6 +20,11 @@ gate has not passed, stop and route to `qstack-design`.
 - Give each build subagent a disjoint write scope and exact input/output paths.
 - Do not dispatch the whole build as one opaque subagent unless the scope is
   naturally isolated.
+- Follow [git-workflow](../../assets/git-workflow.md): use a separate
+  task-branch worktree for each isolated parallel task, integrate and verify
+  its result on the feature branch, then remove the QStack-created task
+  worktree and branch when safely merged. Do not force cleanup or remove
+  resources belonging to another agent.
 
 ## Increment loop
 

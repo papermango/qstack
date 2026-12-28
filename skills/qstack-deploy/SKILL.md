@@ -14,19 +14,23 @@ Deploy is main-agent work. Do not dispatch a subagent.
 
 ## Process
 
-1. Read `README.md` and the feature's `agent-docs/<feature-slug>/design.md`
-   for any project-specific deploy steps.
-2. Determine the actual handoff. For most small projects this is merging the
-   feature branch into the target feature or main branch.
+1. Follow [git-workflow](../../assets/git-workflow.md) and inspect the current
+   branch and worktree status.
+2. Read `README.md` and the feature's `agent-docs/<feature-slug>/design.md`
+   for project-specific deploy steps and determine the target branch/handoff.
 3. Run any project-specific checks that must pass before the handoff.
-4. Produce exact commands for the human or perform the safe, requested steps.
+4. After the human approves deploy, follow the repository's merge/handoff
+   convention. Clean up only QStack-created branches and worktrees that are
+   clean and safely merged; preserve anything ambiguous or unmerged.
+5. Produce exact commands for the human when the handoff cannot safely be
+   performed by QStack.
 
 ## Branch and merge guidance
 
-- Prefer a short-lived feature branch with a clear name.
-- Merge when review is satisfied and the automated checks pass.
-- If the project has no branching convention, default to the current feature
-  branch into `main`.
+- Use the short-lived feature branch established for the QStack loop.
+- Merge only after the human deploy gate is approved and automated checks pass.
+- If the project has no branching convention, use its configured default
+  branch as the target.
 - Do not create CI/CD, environments, or release automation the project does not
   need.
 

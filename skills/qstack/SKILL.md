@@ -13,6 +13,7 @@ Read the shared guidance before starting:
 
 - [principles](../../assets/principles.md)
 - [artifacts](../../assets/artifacts.md)
+- [git-workflow](../../assets/git-workflow.md)
 - [ai-usage](../../assets/ai-usage.md)
 - [model-selection](../../assets/model-selection.md)
 - [qstack-dispatch](../qstack-dispatch/SKILL.md)
@@ -87,6 +88,10 @@ only that phase needs attention.
 
 ## Working rules
 
+- Apply [git-workflow](../../assets/git-workflow.md) automatically when the
+  target repository is a Git repo: establish/reuse the feature branch before
+  creating feature artifacts, and keep branch/worktree cleanup safe and scoped
+  to resources QStack created.
 - Keep artifacts in the paths defined by
   [artifacts](../../assets/artifacts.md).
 - Respect the vision and design gates and get explicit human approval before

@@ -8,6 +8,13 @@ description: Dispatch a scoped QStack subagent with the correct model from the m
 Use this skill whenever a QStack phase should run in a subagent instead of in
 the main thread.
 
+For isolated parallel work in a Git repository, follow
+[git-workflow](../../assets/git-workflow.md): create a separate worktree and
+task branch for each worker, based on the active feature branch. Pass the
+worker's exact write scope and approved design inputs. The main agent owns
+integration and safe cleanup after the worker finishes; never have workers
+merge into the feature or base branch themselves.
+
 ## Before dispatching
 
 1. Read [model-selection](../../assets/model-selection.md) and choose the role
