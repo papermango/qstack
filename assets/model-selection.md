@@ -92,14 +92,12 @@ opencode-go/subq-savant-1.5
 ### Main agent
 
 - **Model:**
+  - `opencode-go/minimax-m4`
   - `opencode-go/glm-5.3`
-  - `opencode-go/deepseek-v4-pro`
   - `opencode-go/gpt-6-luna`
 - **Notes:** The main session the user started is the main agent, so they pick
-  most of the time. The three IDs are listed in descending order of cost. If
-  you get to pick, use the cheapest option above that fits the use case. Use
-  DeepSeek v4 Pro only during its off-peak window; otherwise GLM-5.3 tends to
-  be the better deal.
+  most of the time. The three IDs are ranked from top choice to fallback. If
+  you get to pick, use the highest-ranked option that fits the use case.
 
 ### Phase-specific subagent overrides
 
