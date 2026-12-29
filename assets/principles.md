@@ -22,7 +22,7 @@ After review:
 
 - A small or technical correction goes to design.
 - A real scope or product-direction change goes to vision.
-- A satisfying result goes to deploy.
+- A satisfying result gets short maintenance docs, then goes to deploy.
 
 ## Scope, not user stories
 
@@ -41,9 +41,9 @@ The point is a defined and scoped idea, not a requirements document.
 ## Feature docs
 
 Create `agent-docs/` in the target repository and put each feature's vision,
-design, review notes, and other QStack documentation in a subfolder named with
-a stable feature slug. Reuse the same subfolder for later enhancements and
-bugfixes to the same feature.
+design, conditional build notes, review notes, and other QStack documentation
+in a subfolder named with a stable feature slug. Reuse the same subfolder for
+later enhancements and bugfixes to the same feature.
 
 ## Design before build
 
@@ -67,6 +67,25 @@ Review must make the work visible:
 - run the app or service when possible;
 - otherwise provide exact commands for the human to run it;
 - prefer localhost, live servers, or a preview URL.
+
+## Writing style
+
+Apply [unslop](../skills/unslop/SKILL.md) to every document QStack writes and
+to inline code comments. This includes vision, design, build notes, review
+notes, README updates, and comments in source files. Remove AI tells while
+preserving meaning and matching the codebase's tone.
+
+## Maintenance docs
+
+Once build and review are complete, add a short documentation pass for future
+agents and the people maintaining the code. Fit the codebase's existing
+conventions: use its documentation system, such as Javadoc, docstrings, JSDoc,
+rustdoc, or Go doc comments, when one applies. If no such system applies, write
+`agent-docs/<feature-slug>/build.md` next to `design.md`.
+
+Focus on what is hard to recover from reading the code: entry points,
+non-obvious decisions, invariants, gotchas, and extension points. Do not
+duplicate the design, `README.md`, or obvious implementation details.
 
 ## Deploy
 

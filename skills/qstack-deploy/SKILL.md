@@ -16,14 +16,21 @@ Deploy is main-agent work. Do not dispatch a subagent.
 
 1. Follow [git-workflow](../../assets/git-workflow.md) and inspect the current
    branch and worktree status.
-2. Read `README.md` and the feature's `agent-docs/<feature-slug>/design.md`
-   for project-specific deploy steps and determine the target branch/handoff.
-3. Run any project-specific checks that must pass before the handoff.
-4. After the human approves deploy, follow the repository's merge/handoff
+2. Read `README.md`, the feature's `agent-docs/<feature-slug>/design.md`, and
+   its `build.md` when present for project-specific deploy steps and determine
+   the target branch/handoff.
+3. Confirm the maintenance documentation is current: use the codebase's native
+   documentation system when available, otherwise verify `build.md` exists
+   next to `design.md`.
+4. Run any project-specific checks that must pass before the handoff.
+5. After the human approves deploy, follow the repository's merge/handoff
    convention. Clean up only QStack-created branches and worktrees that are
    clean and safely merged; preserve anything ambiguous or unmerged.
-5. Produce exact commands for the human when the handoff cannot safely be
+6. Produce exact commands for the human when the handoff cannot safely be
    performed by QStack.
+
+Apply [unslop](../unslop/SKILL.md) to any documentation or handoff notes you
+update during deploy.
 
 ## Branch and merge guidance
 
@@ -38,6 +45,7 @@ Deploy is main-agent work. Do not dispatch a subagent.
 
 - A failure here is usually a build or review problem, not a new deploy
   framework. Route back to `qstack-review` with the specific failure.
+- Missing or stale maintenance documentation -> `qstack-review`.
 
 Keep the deploy record in the feature's `review-notes.md` when the human wants
 a note of how the project was handed off.

@@ -31,7 +31,12 @@ The user invoked this command with: $ARGUMENTS
 7. Run `qstack-build` with the main agent orchestrating build subagents.
 8. Run `qstack-review`, including automated checks, a runnable app or exact run
    commands, and human direction.
-9. Run `qstack-deploy` in the main agent when review is satisfied.
+9. Once review is satisfied, generate short maintenance documentation for
+   future agents and maintainers. Use the codebase's native documentation
+   system when one applies, otherwise write
+   `agent-docs/<feature-slug>/build.md` next to `design.md`. Apply the
+   `unslop` skill to every generated document and inline comment.
+10. Run `qstack-deploy` in the main agent when review is satisfied.
 
 ## Guardrails
 
@@ -40,8 +45,9 @@ The user invoked this command with: $ARGUMENTS
   deploy.
 - Use the smallest process that fits the request. A tiny change should not
   generate heavy artifacts.
-- Keep the feature's `vision.md`, `design.md`, and the repository `README.md`
-  current as the loop progresses.
+- Keep the feature's `vision.md`, `design.md`, maintenance docs, and the
+  repository `README.md` current as the loop progresses.
+- Apply the `unslop` skill to all QStack docs and inline code comments.
 - Follow `assets/model-selection.md` for every dispatched subagent model.
 
 ## Examples

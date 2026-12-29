@@ -26,6 +26,13 @@ gate has not passed, stop and route to `qstack-design`.
   worktree and branch when safely merged. Do not force cleanup or remove
   resources belonging to another agent.
 
+## Writing
+
+- Apply [unslop](../unslop/SKILL.md) to inline comments and any documentation
+  updated during build.
+- Keep inline comments focused on non-obvious intent, constraints, and
+  invariants instead of restating the code.
+
 ## Increment loop
 
 For each implementation step:

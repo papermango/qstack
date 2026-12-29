@@ -1,6 +1,6 @@
 ---
 name: qstack-review
-description: Run automated checks and a human feedback loop for a QStack build, and get the app running so the human can see it. Use after a build increment or whenever direction is needed.
+description: Run automated checks, a human feedback loop, and short maintenance documentation for a QStack build, and get the app running so the human can see it. Use after a build increment or whenever direction is needed.
 ---
 
 # QStack Review
@@ -35,12 +35,29 @@ QA unless the project genuinely needs formal QA.
 4. Append feedback and decisions to the feature's
    `agent-docs/<feature-slug>/review-notes.md`.
 
+## Maintenance docs
+
+Once build and review are complete, document the finished implementation for
+future agents and the people maintaining the code before routing to deploy.
+Apply [unslop](../unslop/SKILL.md) to maintenance docs, review notes, and inline
+comments.
+
+1. Follow the codebase's existing documentation conventions. If it uses a
+   system such as Javadoc, docstrings, JSDoc, rustdoc, or Go doc comments,
+   update those comments in the relevant source files.
+2. If the codebase has no applicable documentation system, write a short
+   `agent-docs/<feature-slug>/build.md` next to `design.md`.
+3. Focus on what a maintainer cannot quickly infer from the code: entry
+   points, non-obvious decisions and invariants, gotchas, and extension
+   points. Do not duplicate `design.md`, `README.md`, or obvious code.
+
 ## Routing
 
 - Small technical correction -> `qstack-design`; after explicit design
   approval, continue to `qstack-build`.
 - Scope or product-direction change -> `qstack-vision`.
-- Satisfied and ready to ship -> `qstack-deploy`.
+- Satisfied and ready to ship -> complete maintenance docs, then
+  `qstack-deploy`.
 - More build work remains without a design change -> `qstack-build`.
 
 ## Guardrails
@@ -51,3 +68,5 @@ QA unless the project genuinely needs formal QA.
   describing it.
 - Keep review notes actionable and dated so later loops can find prior
   decisions.
+- Keep maintenance docs short and consistent with the codebase's existing
+  documentation style.

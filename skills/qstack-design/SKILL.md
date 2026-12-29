@@ -22,6 +22,8 @@ rework.
 
 If you are already inside the dispatched design subagent, continue below.
 
+Apply [unslop](../unslop/SKILL.md) to `design.md` and later design updates.
+
 ## Outcomes
 
 Use the outline in [artifacts](../../assets/artifacts.md). The design should

@@ -3,6 +3,9 @@
 Keep process overhead low with a small set of persistent Markdown files.
 Prefer updating these files over pasting large drafts into chat.
 
+Follow [unslop](../skills/unslop/SKILL.md) when writing QStack documents or
+inline code comments.
+
 ## Feature docs location
 
 QStack creates `agent-docs/` in the root of the repository it is working in and
@@ -20,15 +23,17 @@ For a feature slug of `<feature-slug>`, use:
 ```text
 agent-docs/<feature-slug>/vision.md
 agent-docs/<feature-slug>/design.md
+agent-docs/<feature-slug>/build.md   # when no native code-docs system applies
 agent-docs/<feature-slug>/review-notes.md
 ```
 
-## Default files
+## Artifact files
 
 | File | Purpose | Owner phase |
 | --- | --- | --- |
 | `agent-docs/<feature-slug>/vision.md` | Scoped idea, non-goals, and definition of done. | vision |
 | `agent-docs/<feature-slug>/design.md` | Technical design: what will be built and how. | design |
+| `agent-docs/<feature-slug>/build.md` | Short maintainer notes when the codebase has no native documentation system. | review |
 | `agent-docs/<feature-slug>/review-notes.md` | Human feedback and review decisions. | review |
 | `README.md` | How to install, run, test, and deploy the project. | build/review/deploy |
 
@@ -48,6 +53,30 @@ of one feature.
   changes remain visible.
 - After an implementation changes the plan, update the feature's `design.md` and
   `README.md` in the same pass.
+- When a later change makes the maintenance documentation inaccurate, update
+  the native code documentation or `build.md` in the same pass.
+
+## Maintenance docs
+
+Once build and review are complete, add a short documentation pass for future
+agents and the people maintaining the code. Apply
+[unslop](../skills/unslop/SKILL.md) to this documentation.
+
+Use the codebase's existing documentation system when one applies, such as
+Javadoc, docstrings, JSDoc, rustdoc, or Go doc comments. Match its placement,
+style, and level of detail in the source files.
+
+If the codebase has no applicable documentation system, write
+`agent-docs/<feature-slug>/build.md` next to `design.md`. Keep it focused on
+what a maintainer cannot quickly infer from the code:
+
+- the main entry points and how the modules fit together;
+- non-obvious decisions, constraints, and invariants;
+- gotchas and known limitations;
+- where to extend or change common behavior.
+
+Do not duplicate `design.md`, repeat `README.md` run instructions, or document
+obvious code.
 
 ## Vision outline
 
@@ -93,5 +122,23 @@ of one feature.
 ## Risks and open questions
 ```
 
-These outlines are starting points, not mandatory section lists. Keep the
+## Build outline
+
+Use this outline when `build.md` is needed:
+
+```markdown
+# Build notes
+
+## Entry points
+
+## Key decisions and invariants
+
+## Gotchas and limitations
+
+## Extension points
+```
+
+These outlines are starting points, not mandatory section lists. Keep each
 document only as long as it is useful.
+
+Keep `build.md` short. A concise page is usually enough.

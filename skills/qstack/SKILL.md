@@ -17,6 +17,7 @@ Read the shared guidance before starting:
 - [ai-usage](../../assets/ai-usage.md)
 - [model-selection](../../assets/model-selection.md)
 - [qstack-dispatch](../qstack-dispatch/SKILL.md)
+- [unslop](../unslop/SKILL.md)
 
 ## Loop
 
@@ -28,7 +29,7 @@ vision -> design -> build -> review -> deploy
 - `qstack-design`: write the technical design document.
 - `qstack-build`: implement the design in small, tested increments.
 - `qstack-review`: run automated checks, make it run, and ask the human for
-  direction.
+  direction; once satisfied, document the finished build for maintainers.
 - `qstack-deploy`: merge or hand off the project.
 
 ## Feature docs
@@ -36,8 +37,11 @@ vision -> design -> build -> review -> deploy
 QStack works against the repository selected for the task and creates
 `agent-docs/` in that repository's root. Each feature gets a stable kebab-case
 subfolder, for example `agent-docs/dark-mode/`. Keep that feature's `vision.md`,
-`design.md`, and `review-notes.md` in the same subfolder across the initial
-build, enhancements, and bugfixes.
+`design.md`, `build.md` when present, and `review-notes.md` in the same
+subfolder across the initial build, enhancements, and bugfixes.
+
+When the codebase has no native documentation system, the feature subfolder
+also gets a short `build.md` next to `design.md`.
 
 If the feature slug or target repository is unclear, ask the human before
 creating documentation. Do not invent a different docs convention.
@@ -81,7 +85,8 @@ From review, choose the smallest useful change:
 
 - small or technical correction -> `qstack-design`;
 - scope or product-direction change -> `qstack-vision`;
-- satisfied with the result -> `qstack-deploy`.
+- satisfied with the result -> generate short maintenance docs, then
+  `qstack-deploy`.
 
 Start with `qstack-vision` for a new idea. Invoke individual phase skills when
 only that phase needs attention.
@@ -96,5 +101,9 @@ only that phase needs attention.
   [artifacts](../../assets/artifacts.md).
 - Respect the vision and design gates and get explicit human approval before
   leaving review for deploy.
+- After build and review, document the finished implementation using the
+  codebase's native documentation system when available, or `build.md` when
+  none applies.
+- Apply [unslop](../unslop/SKILL.md) to all QStack docs and inline comments.
 - Do not add process the current project does not need.
 - Prefer small diffs and simple code over completeness for its own sake.

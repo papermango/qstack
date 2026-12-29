@@ -12,6 +12,8 @@ or acceptance-test matrices.
 
 Vision is main-agent work. Do not dispatch a subagent.
 
+Apply [unslop](../unslop/SKILL.md) to `vision.md` and later vision updates.
+
 ## Outcomes
 
 Write the feature's `agent-docs/<feature-slug>/vision.md` using the outline in

@@ -25,7 +25,9 @@ merge into the feature or base branch themselves.
    - the working directory;
    - the input artifacts, such as the feature's `vision.md` or `design.md`;
    - the exact output path and expected format;
-   - the files or directories it may write.
+   - the files or directories it may write;
+   - the `unslop` skill requirement when the subagent writes docs or inline
+     comments.
 4. Dispatch with the subagent tool available in the current environment.
    Use the environment's native mechanism; for example:
    - Codex: the subagent/spawn-agent tool;

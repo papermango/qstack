@@ -32,6 +32,11 @@ to vision when feedback changes the goal or scope.
   direction, not formal QA unless it is genuinely required.
 - **Make it run during review.** Review should run or deploy the app, or hand
   the human exact commands to see it run locally.
+- **Maintainer docs.** Once build and review finish, add short docs using the
+  codebase's native conventions, such as Javadoc, or `build.md` next to
+  `design.md` when none applies.
+- **Plain writing.** Apply the `unslop` skill to all QStack docs and inline
+  comments.
 - **Deploy stays light.** Deployment varies too much per project, so this phase
   is deliberately small. Usually it is a merge into a feature or main branch.
 - **Use AI efficiently.** Maximize cache hits, keep canonical artifacts small
@@ -67,7 +72,8 @@ qstack/
 │   ├── qstack-design/       # technical design document, inline or via subagent
 │   ├── qstack-build/        # main-agent orchestration plus build subagents
 │   ├── qstack-review/       # fresh-context subagent plus human feedback
-│   └── qstack-deploy/       # main-agent project handoff
+│   ├── qstack-deploy/       # main-agent project handoff
+│   └── unslop/              # remove AI writing patterns from docs and comments
 └── README.md
 ```
 
@@ -80,8 +86,9 @@ qstack/
 | `qstack-vision` | Clarify intent, desire, and scope boundaries in the main agent. |
 | `qstack-design` | Turn an explicitly approved vision into a technical design document inline or via subagents. |
 | `qstack-build` | Orchestrate implementation and dispatch build subagents. |
-| `qstack-review` | Run fresh-context checks and collect human direction. |
+| `qstack-review` | Run fresh-context checks, collect human direction, and add short maintenance docs. |
 | `qstack-deploy` | Merge or hand off the finished project in the main agent. |
+| `unslop` | Remove AI writing patterns from all QStack docs and inline comments. |
 
 ## Artifacts
 
@@ -90,12 +97,20 @@ artifacts organized by feature:
 
 - `agent-docs/<feature-slug>/vision.md` - scoped idea and boundaries.
 - `agent-docs/<feature-slug>/design.md` - the technical design.
+- `agent-docs/<feature-slug>/build.md` - short maintainer notes when the
+  codebase has no native documentation system.
 - `agent-docs/<feature-slug>/review-notes.md` - review feedback and decisions,
   appended over time.
 - `README.md` - how to run the project, kept current during build and review.
 
 Each feature gets its own `agent-docs` subfolder in the repository QStack works
 in. Later enhancements and bugfixes to that feature use the same subfolder.
+
+Once build and review are complete, QStack documents the finished
+implementation for future agents and maintainers. It updates the codebase's
+native documentation when one applies, or writes `build.md` next to
+`design.md` when none applies. The `unslop` skill applies to every generated
+document and inline comment.
 
 The exact templates and update rules are in
 [assets/artifacts.md](assets/artifacts.md).
@@ -198,11 +213,13 @@ python3 "$VALIDATOR" skills/qstack-design
 python3 "$VALIDATOR" skills/qstack-build
 python3 "$VALIDATOR" skills/qstack-review
 python3 "$VALIDATOR" skills/qstack-deploy
+python3 "$VALIDATOR" skills/unslop
 ```
 
-Keep the shared principles and Git workflow in `assets/` and the per-phase
-instructions in each `skills/*/SKILL.md`. Add references or scripts only when
-a specific phase actually needs them.
+Keep shared principles and Git workflow in `assets/`, per-phase instructions in
+each `skills/*/SKILL.md`, and reusable cross-phase skills such as `unslop` in
+`skills/<name>/`. Add references or scripts only when a specific phase actually
+needs them.
 
 ## Status
 
