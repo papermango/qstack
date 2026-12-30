@@ -16,6 +16,8 @@
     "build",
     "review",
     "deploy",
+    "documentation",
+    "unslop",
     "ai delegation",
     "cache"
   ],
@@ -23,7 +25,7 @@
   "interface": {
     "displayName": "QStack",
     "shortDescription": "Compressed SDLC for side projects",
-    "longDescription": "A low-ceremony build loop for side projects, experiments, and small tools. QStack clarifies a scoped vision, writes a technical design, builds in testable increments, runs automated checks plus a human feedback loop, and finishes with light deploy guidance.",
+    "longDescription": "A low-ceremony build loop for side projects, experiments, and small tools. QStack clarifies a scoped vision, writes a technical design, builds in testable increments, runs automated checks plus a human feedback loop, documents the finished code for maintainers, and finishes with light deploy guidance.",
     "developerName": "QStack",
     "category": "Engineering",
     "capabilities": [
