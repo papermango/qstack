@@ -87,6 +87,11 @@ obvious code.
 
 ## Desire or problem
 
+## Solution summary
+
+Describe the proposed solution in a few sentences and explain how it meets
+the intent and desire.
+
 ## First runnable slice
 
 ## Non-goals

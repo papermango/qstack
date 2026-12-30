@@ -31,6 +31,7 @@ Instead, produce a short vision that records:
 
 - what is being built and why;
 - who or what it is for;
+- a few sentences describing the solution, before the first runnable slice;
 - the first runnable slice;
 - explicit non-goals and boundaries;
 - a definition of done;

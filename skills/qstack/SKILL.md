@@ -25,7 +25,8 @@ Read the shared guidance before starting:
 vision -> design -> build -> review -> deploy
 ```
 
-- `qstack-vision`: clarify intent, desire, boundaries, and non-goals.
+- `qstack-vision`: clarify intent, desire, a short solution summary, boundaries,
+  and non-goals.
 - `qstack-design`: write the technical design document.
 - `qstack-build`: implement the design in small, tested increments.
 - `qstack-review`: run automated checks, make it run, and ask the human for

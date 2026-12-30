@@ -22,6 +22,8 @@ answer:
 
 - What is being built and why?
 - Who or what is it for?
+- What solution will meet the intent and desire? Summarize it in a few sentences
+  under `Solution summary`, before `First runnable slice`.
 - What does the first runnable slice do?
 - What is explicitly out of scope?
 - How do we know it is done?
