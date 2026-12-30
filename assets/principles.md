@@ -64,9 +64,13 @@ Review has two sides:
 
 Review must make the work visible:
 
-- run the app or service when possible;
-- otherwise provide exact commands for the human to run it;
-- prefer localhost, live servers, or a preview URL.
+- run the app or service locally when possible;
+- otherwise provide exact commands for the human to run it locally;
+- use localhost or an existing preview the human can access.
+
+Publishing a preview or deploying to production requires explicit human
+approval. Review satisfaction alone does not authorize publication or
+deployment.
 
 ## Writing style
 

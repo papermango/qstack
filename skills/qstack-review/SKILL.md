@@ -27,8 +27,10 @@ QA unless the project genuinely needs formal QA.
 
 ## Human side
 
-1. Run or deploy the app when possible. Otherwise, hand the human exact
-   commands to run it locally.
+1. Run the app locally when possible, or use an existing preview the human
+   can access. Otherwise, hand the human exact commands to run it locally.
+   Get explicit human approval before publishing a preview or deploying to
+   production. Review satisfaction alone does not authorize either action.
 2. Summarize what changed, what is still rough, and what decision the human can
    make next.
 3. Ask for direction, not for a formal QA pass.

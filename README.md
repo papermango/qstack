@@ -1,8 +1,8 @@
 # QStack
 
-QStack is a plugin of skills for side projects, experiments, and other small
-things that do not need full engineering oversight but should still be smart
-about code volume and easy to maintain and update.
+QStack is a build tool delivered as a plugin of agent skills for side projects,
+experiments, and small tools. It keeps scope, code volume, and maintenance
+manageable with short design documents, scoped implementation, and review.
 
 It compresses a normal SDLC into a loop:
 
@@ -30,8 +30,9 @@ to vision when feedback changes the goal or scope.
 - **Review is automated plus human.** Unit tests and linting are the automated
   side and should be reasonably comprehensive. The human side is feedback and
   direction, not formal QA unless it is genuinely required.
-- **Make it run during review.** Review should run or deploy the app, or hand
-  the human exact commands to see it run locally.
+- **Make it run during review.** Run the app locally, use an existing preview,
+  or hand the human exact commands to run it locally. Publishing a preview or
+  deploying to production requires explicit human approval.
 - **Maintainer docs.** Once build and review finish, add short docs using the
   codebase's native conventions, such as Javadoc, or `build.md` next to
   `design.md` when none applies.
@@ -148,12 +149,14 @@ Each phase can also be used on its own when only that phase needs attention.
 Run this one-liner from your terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/papermango/qstack/main/scripts/install-opencode.sh | sh
+curl -fsSL https://raw.githubusercontent.com/papermango/qstack/main/scripts/install-opencode.sh | bash
 ```
 
 The script clones the repository as an OpenCode skills source so the shared
 assets stay resolvable. If it is already installed, the script updates the
-clone and refreshes the command.
+clone and refreshes the command. Updates require a clean clone on `main`, the
+QStack origin, no local-only commits, and an unchanged installed command. If
+these checks fail, the script stops so you can preserve or resolve local work.
 
 To install manually instead, clone the repository into the OpenCode skills
 directory:
@@ -221,11 +224,14 @@ each `skills/*/SKILL.md`, and reusable cross-phase skills such as `unslop` in
 `skills/<name>/`. Add references or scripts only when a specific phase actually
 needs them.
 
-## Status
+## Release
 
-This is the initial scaffold. The phase skills are usable starting points with
-the core principles wired in, but they are intentionally light. Tighten the
-per-phase instructions as you use the loop and find where it needs more detail.
+QStack v1.0 provides a scoped build workflow with human vision and design
+approvals, provider-aware model routing, code review, and maintenance docs.
+Deployment stays limited to project-specific handoff guidance. Repository
+automation, CI setup, and full lifecycle orchestration are outside its scope.
+
+See [CHANGELOG.md](CHANGELOG.md) for the v1.0 release notes.
 
 ## License
 

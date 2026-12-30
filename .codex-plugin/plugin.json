@@ -1,7 +1,7 @@
 {
   "name": "qstack",
-  "version": "0.2.0",
-  "description": "A compressed SDLC for side projects and experiments: vision, design, build, review, and deploy with AI-efficient execution.",
+  "version": "1.0.0",
+  "description": "A scoped build tool for side projects and experiments, with design approvals, model routing, code review, and light handoff guidance.",
   "author": {
     "name": "QStack"
   },
@@ -24,7 +24,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "QStack",
-    "shortDescription": "Compressed SDLC for side projects",
+    "shortDescription": "Scoped build tool for side projects",
     "longDescription": "A low-ceremony build loop for side projects, experiments, and small tools. QStack clarifies a scoped vision, writes a technical design, builds in testable increments, runs automated checks plus a human feedback loop, documents the finished code for maintainers, and finishes with light deploy guidance.",
     "developerName": "QStack",
     "category": "Engineering",

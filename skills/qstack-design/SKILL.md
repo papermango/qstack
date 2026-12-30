@@ -14,7 +14,8 @@ rework.
 - If the design is sufficiently small, the main agent writes it inline.
 - If the design is not small, first ask the user whether they want to apply EGM
   to the design doc. Then use `qstack-dispatch` to launch:
-  - a design subagent running `opencode-go/gpt-6-luna`;
+  - a design subagent using the current provider's phase-specific model from
+    [model-selection](../../assets/model-selection.md);
   - a fresh review subagent using the review subagent model.
 - If the user opts into EGM, run the feature's `design.md` through the
   available EGM plugin or skill before asking for approval. If EGM is not

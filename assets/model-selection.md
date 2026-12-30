@@ -22,26 +22,57 @@ environment.
   when the item is complex, needs independent testing or verification, or a
   refactor is in play.
 
+## Availability and version upgrades
+
+- Check the current environment's live model list before dispatching. The IDs
+  below are configured preferences, not a complete or permanent availability
+  list. Use exact IDs returned by the environment; never invent an ID.
+- Try the configured model first, then its listed fallbacks in order. Apply
+  the role, provider, task, and time-window conditions before choosing a
+  fallback. A risk-heavy escalation remains conditional on the task.
+- If none of the eligible listed models is available, look for newer versions
+  in the same provider and model family. Prefer the newest available version
+  of the first eligible family in the configured order. Preserve the variant
+  or tier, such as Luna, Sol, Astra, Terra, Pro, or Flash.
+- A version upgrade can cross a major version. For example, if a configured
+  GPT-5.6 Luna and its eligible fallbacks are missing, use GPT-6 Luna or the
+  newest available Luna successor confirmed by the live model list.
+- Explain any fallback or version upgrade, including the requested model,
+  selected model, and reason. Do not rewrite these preferences automatically.
+- If availability cannot be checked, a successor is ambiguous, or no eligible
+  model or newer version exists, stop and explain what is missing. Ask the
+  user to choose how to proceed rather than silently choosing another family.
+- A blank selection still means inherit the session model. Do not replace it
+  with a newer version.
+
 ## ChatGPT provider
 
 ### Main agent
 
-- **Model:** Sol or Astra, newest available version
-- **Notes:** The main session the user started is the main agent, so they pick
-  most of the time. If you get to pick, use Astra only when absolutely
-  necessary.
+- **Model:**
+- **Notes:** Inherit the current session model. When explicitly choosing a
+  model, prefer `gpt-6.2-sol`; use `gpt-6.3-astra` only for especially difficult
+  architecture or cross-cutting decisions.
+
+### Phase-specific subagent overrides
+
+- `qstack-design` subagent: use `gpt-6.2-sol` when the design is too large for
+  the main agent to write inline. Escalate to `gpt-6.3-astra` only for complex
+  design.
+- `qstack-design` review agent: use the review subagent default unless the user
+  opts into an EGM review when prompted.
 
 ### Build subagent
 
-- **Model:** Luna (default), Terra (fallback)
-- **Notes:** Lean Luna. Use Terra when the build task is longer or needs a bit
-  more capability.
+- **Model:** `gpt-6-luna` (default), `gpt-6.1-terra` (fallback)
+- **Notes:** Lean `gpt-6-luna`. Use `gpt-6.1-terra` when the build task is
+  longer or needs a bit more capability.
 
 ### Review subagent
 
-- **Model:** Terra (default), Sol (escalation)
-- **Notes:** Default to Terra for routine independent checks. Escalate to Sol
-  only for architectural or risk-heavy review.
+- **Model:** `gpt-6.1-terra` (default), `gpt-6.2-sol` (escalation)
+- **Notes:** Default to `gpt-6.1-terra` for routine independent checks.
+  Escalate to `gpt-6.2-sol` only for architectural or risk-heavy review.
 
 ## OpenCode Go provider
 

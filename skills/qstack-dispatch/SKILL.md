@@ -19,7 +19,10 @@ merge into the feature or base branch themselves.
 
 1. Read [model-selection](../../assets/model-selection.md) and choose the role
    and provider.
-2. Use the exact model ID from that resource. Do not invent shortened names.
+2. Apply that resource's availability and version-upgrade policy. Check the
+   live model list, try eligible configured fallbacks first, then resolve the
+   newest available successor when needed. Explain any substitution and use
+   the exact ID returned by the environment. Never invent an ID.
 3. Give the subagent a bounded task:
    - the exact skill or prompt to run;
    - the working directory;
@@ -33,10 +36,16 @@ merge into the feature or base branch themselves.
    - Codex: the subagent/spawn-agent tool;
    - ChatGPT Work: the subagent or Agent tool;
    - OpenCode Go: its subagent or task mechanism.
-5. If the environment's subagent tool accepts a model parameter, pass the exact
-   model ID from `assets/model-selection.md`.
-6. If it does not accept a model parameter, put the desired model ID in the
-   prompt and stop if the environment cannot honor it.
+5. If the environment's subagent tool accepts a model parameter, pass the
+   resolved exact model ID. For a blank selection, omit the override so the
+   subagent inherits the session model.
+6. If the tool cannot select a model, use it only when its inherited model
+   satisfies the resolved selection or the selection is blank. A model name
+   in the prompt does not enforce model selection. Otherwise, stop, explain
+   the limitation, and ask the user how to proceed.
+7. If subagents are unavailable, stop and explain the limitation. Ask for
+   explicit confirmation before continuing inline with the session model.
+   Do not start the delegated work until the user confirms.
 
 ## Dispatch prompt
 
@@ -86,6 +95,7 @@ exists, use the stage policy:
 
 - Do not dispatch work and then redo it in the main thread.
 - Do not omit the output path.
-- Do not guess model IDs; read `assets/model-selection.md`.
-- If subagents are unavailable, run the work inline and clearly report that the
-  desired model override could not be applied.
+- Resolve model IDs using `assets/model-selection.md` and the live model list.
+- Do not bypass unavailable subagents by running inline without the user's
+  explicit confirmation. Preserve the task scope and existing approval gates
+  if the user approves inline work.
