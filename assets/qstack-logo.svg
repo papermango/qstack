@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Qstack</title>
+  <g fill="#F7F6F2">
+    <path d="M40 10h40v20H40z"/>
+    <path d="M25 50h70v20H25z"/>
+    <path d="M10 90h100v20H10z"/>
+  </g>
+</svg>
