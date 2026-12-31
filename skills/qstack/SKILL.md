@@ -69,16 +69,35 @@ clear.
   any build or implementation work starts, including dispatched build work.
 - Treat ambiguous responses as not approved. Ask for a clear approval or for
   changes.
-- Approval of one gate does not approve the next. If review sends work back to
-  vision or design, require the corresponding approval again before moving
-  forward.
+- Approval of one gate does not approve the next.
+- Editing `vision.md` after vision approval invalidates that approval. Block
+  design and build until the human gives fresh explicit approval of
+  `vision.md`, and `design.md` is updated or confirmed and gets fresh explicit
+  human design approval.
+- Editing `design.md` after design approval invalidates that approval. Block
+  build until the human gives fresh explicit approval of `design.md`. Routing
+  to `qstack-design` without editing `design.md` keeps existing design
+  approval valid.
 
 ## Routing
 
-From review, choose the smallest useful change:
+Route feedback by which approved artifact must change, not by change size.
+For mixed feedback, apply the highest matching branch first:
 
-- small or technical correction -> `qstack-design`;
-- scope or product-direction change -> `qstack-vision`;
+1. **`vision.md` must change.** Intent, desire, target user, solution direction,
+   first runnable slice, boundaries, non-goals, or definition of done changes.
+   Route to `qstack-vision` to update `vision.md` and get explicit human
+   approval. Then route to `qstack-design` to update or confirm `design.md` and
+   get fresh explicit human design approval. Then route to `qstack-build`.
+2. **Only `design.md` must change.** Stack or dependencies, architecture, data
+   model, public interfaces, routes, commands, file layout, build, run, lint,
+   or test commands, or implementation steps change while `vision.md` stays
+   unchanged. Route to `qstack-design` to update `design.md` and get fresh
+   explicit human design approval, then to `qstack-build`.
+3. **Neither document changes.** Code or tests must change to match approved
+   documents, or approved build steps remain. Route directly to `qstack-build`
+   under existing design approval.
+
 - satisfied with the result -> generate short maintenance docs, then
   `qstack-deploy`.
 

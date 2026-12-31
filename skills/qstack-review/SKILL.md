@@ -34,9 +34,10 @@ make checks pass by deleting or weakening tests, skipping checks, or lowering
 coverage or lint thresholds.
 
 After each fix, rerun the failed check, then repeat steps 1 through 3 above. If
-a fix requires editing `design.md`, stop and route to `qstack-design`. Continue
-implementation only after explicit design approval. Route scope or
-product-direction changes to `qstack-vision`.
+a fix requires editing `design.md`, stop that implementation work and route to
+`qstack-design` for update and fresh explicit human design approval before
+building it. If feedback changes `vision.md`, route to `qstack-vision` first
+and complete the vision and design approval gates in `qstack` before building.
 
 ## Human side
 
@@ -68,19 +69,30 @@ comments.
 
 ## Routing
 
-After collecting human direction, route as follows:
+After recording human feedback and decisions in `review-notes.md`, route by
+which approved document must change. For mixed feedback, handle the highest
+matching branch first:
 
-- Small technical correction -> `qstack-design`; after explicit design
-  approval, continue to `qstack-build`.
-- Scope or product-direction change -> `qstack-vision`.
+1. **`vision.md` must change.** Route to `qstack-vision` to update `vision.md`
+   and get explicit human approval, then to `qstack-design` to update or confirm
+   `design.md` and get fresh explicit human design approval, then to
+   `qstack-build`.
+2. **Only `design.md` must change.** Route to `qstack-design` to update
+   `design.md` and get fresh explicit human design approval, then to
+   `qstack-build`.
+3. **Neither document changes.** Code or tests must change to match approved
+   documents, or approved build steps remain. Route directly to `qstack-build`
+   under existing design approval without requiring design sign-off.
+
 - Satisfied and ready to ship -> complete maintenance docs, then
   `qstack-deploy`.
-- More build work remains without a design change -> `qstack-build`.
 
 ## Guardrails
 
-- Do not require design sign-off on every micro-change. The vision and design
-  gates are meaningful boundaries, as is review satisfaction before deploy.
+- Require design sign-off when `design.md` changes, not for build-only fixes
+  that leave `design.md` unchanged. Vision and design gates remain hard
+  boundaries.
+- Review satisfaction before deploy remains a boundary.
 - When a problem is visible only in the running app, prefer showing it over
   describing it.
 - Keep review notes actionable and dated so later loops can find prior

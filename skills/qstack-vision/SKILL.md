@@ -1,6 +1,6 @@
 ---
 name: qstack-vision
-description: Clarify the intent, desire, and boundaries for a feature before any design or build work. Use to start a QStack loop or when review feedback changes the goal significantly.
+description: Clarify the intent, desire, and boundaries for a feature before any design or build work. Use to start a QStack loop or when feedback requires changing intent, scope, boundaries, non-goals, target users, or definition of done in vision.md.
 ---
 
 # QStack Vision
@@ -47,11 +47,19 @@ approval.
 
 ## Routing
 
-- Approved and scoped -> `qstack-design`.
-- Still ambiguous -> ask the human what to exclude or defer, then update the
-  vision.
-- Review feedback changed the goal -> replace or amend the feature's
-  `vision.md`, then route to `qstack-design`. Do not update design or build
-  until the revised vision is approved.
+- Human explicitly approves `vision.md` at the Vision gate -> `qstack-design`
+  to write or update `design.md` and get fresh explicit design approval before
+  `qstack-build`.
+- Human requests vision changes or does not approve -> update `vision.md` as
+  directed and return to the Vision gate. Do not start `qstack-design` or
+  `qstack-build` before explicit approval.
+- Review or build feedback requires editing `vision.md`, including changes to
+  intent, desire, target user, solution direction, first runnable slice,
+  boundaries, non-goals, or definition of done -> amend `vision.md` and return
+  to the Vision gate. Do not edit `design.md` before vision approval.
+- Review or build feedback leaves `vision.md` unchanged -> leave `vision.md`
+  unedited and route by `design.md`. Route to `qstack-design` and get fresh
+  design approval before build if `design.md` changes; otherwise route to
+  `qstack-build` under existing design approval.
 
 Keep the vision short. A one-page document is usually the right target.

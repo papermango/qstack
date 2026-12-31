@@ -72,6 +72,7 @@ Require each worker's final response to contain only:
 - Changed file paths, as exact paths.
 - Checks run and pass or fail for each command.
 - Blockers, stated as none or with failing test names and key error lines.
+- Out-of-scope ideas, stated as none or as one-sentence suggestions.
 
 Do not ask workers for full diffs or raw test logs. List expected source and
 test file paths as file outputs in the dispatch prompt and the fields above as
@@ -101,8 +102,8 @@ feature branch under `git-workflow`. For each inline implementation step:
 3. Add focused unit tests for the behavior in that slice.
 4. Run the narrowest test first, then lint.
 5. Run or build the app to confirm the slice still works.
-6. Update `README.md` and the feature's `design.md` only when the implementation changed
-   a command, interface, or planned step.
+6. Never edit `design.md` during build. Update `README.md` only on the feature
+   branch when approved implementation changes what `README.md` documents.
 
 ## Testing
 
@@ -120,15 +121,30 @@ feature branch under `git-workflow`. For each inline implementation step:
 
 ## Routing
 
-Build checks each slice in the Increment loop. Enter review for the integrated
-pass after all steps complete, or earlier only on explicit user request:
+Do not build behavior outside approved `vision.md` and `design.md`. Route build
+work as follows:
 
-- Increment complete -> continue to the next step.
-- All steps in `design.md` complete -> `qstack-review`.
-- Explicit user request to review progress, run checks, or try the app ->
+- Slice complete within approved `design.md` -> continue to next step or batch.
+- All steps in `design.md` complete -> `qstack-review` for the integrated pass.
+- User explicitly asks to review progress, run checks, or try the app ->
   `qstack-review` early.
-- Implementation reveals a flawed design -> stop and route to
-  `qstack-design`.
+- Completing an item requires changing `design.md` (dependencies, architecture,
+  data model, public interfaces, routes, commands, file layout, build, run,
+  lint, or test commands, or implementation steps) -> pause work on that item
+  before building the deviation. Workers report it as a blocker in their final
+  response and main pauses dependent items. Route to `qstack-design` to update
+  `design.md` and get fresh explicit human design approval, then resume affected
+  items. Independent items not affected by that decision may finish under
+  existing approval.
+- Proceeding correctly requires changing `vision.md` -> pause affected work
+  and route to `qstack-vision` for vision update and explicit approval, then
+  `qstack-design` for updated `design.md` and fresh design approval, then build.
 
-Do not add unplanned features. If a useful idea appears, write it in
-the feature's `review-notes.md` for review rather than building it silently.
+For feature ideas outside approved `vision.md` and `design.md`:
+
+1. Do not build them in this pass.
+2. Main agent appends ideas it notices or workers report, each with its date,
+   under a trailing `## Unapproved ideas` section in `review-notes.md`.
+3. Never treat entries in `## Unapproved ideas` as human decisions, vision
+   scope, or design approval. Build an idea only after the human approves it
+   and the vision and design gates pass.

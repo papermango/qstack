@@ -18,10 +18,17 @@ vision -> design -> build -> review -> deploy
 - **Review** runs automated checks and asks the human for direction.
 - **Deploy** is a light, project-specific handoff.
 
-After review:
+After review, route by which approved artifact must change:
 
-- A small or technical correction goes to design.
-- A real scope or product-direction change goes to vision.
+- Feedback that changes intent, desire, scope, boundaries, non-goals, or other
+  `vision.md` content goes to vision for update and explicit human approval,
+  then to design for updated `design.md` and fresh explicit design approval
+  before build.
+- Feedback that changes only technical design content in `design.md` goes to
+  design for a `design.md` update and fresh explicit design approval before
+  build.
+- Implementation work that leaves both `vision.md` and `design.md` unchanged
+  goes back to build under existing design approval.
 - A satisfying result gets short maintenance docs, then goes to deploy.
 
 ## Scope, not user stories
@@ -52,6 +59,12 @@ The design phase should make the next coding pass boring and predictable. A
 good design describes architecture, data, interfaces, files, commands, and
 implementation steps. It does not need to be long; it needs to remove ambiguity
 where ambiguity would cause rework.
+
+Human design approval covers the current `design.md` text. Any edit to
+`design.md` after approval requires fresh explicit human approval before build
+continues. Never edit `design.md` mid-build to match unapproved code. When a
+plan change is needed, pause affected work before building the deviation and
+route to `qstack-design`.
 
 ## Review
 
@@ -103,7 +116,6 @@ deployment playbook that the project does not need.
 - Prefer the smallest implementation that satisfies the design.
 - Use boring, obvious patterns before clever ones.
 - Keep each increment easy to delete, replace, or update.
-- Update the design only when the implementation actually changed the plan.
 
 ## AI efficiency
 

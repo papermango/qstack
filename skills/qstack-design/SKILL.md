@@ -1,6 +1,6 @@
 ---
 name: qstack-design
-description: Turn an explicitly approved QStack vision into a technical design document that specifies exactly what will be built. Use only after the vision gate passes or when review feedback requires a technical change.
+description: Turn an explicitly approved QStack vision into a technical design document that specifies exactly what will be built. Use after the vision gate passes or when feedback requires design review or design.md changes before build.
 ---
 
 # QStack Design
@@ -106,12 +106,25 @@ human to explicitly approve the design or request changes. Do not route to
 `qstack-build`, dispatch build subagents, or write implementation code until
 the human gives a clear approval.
 
+Any edit to `design.md` after human approval invalidates that approval until
+the human explicitly approves the edited file.
+
 ## Routing
 
-- Design is concrete and explicitly approved -> `qstack-build`.
-- A decision reveals a scope gap -> return to `qstack-vision`.
-- Small review correction -> update the relevant section and ask for explicit
-  design approval before continuing to `qstack-build`.
+- Human explicitly approves `design.md` with no open human decisions ->
+  `qstack-build`.
+- Decision or feedback requires changing `vision.md` fields such as intent,
+  scope, boundaries, non-goals, target user, first runnable slice, or definition
+  of done -> do not edit `design.md` for that change. Return to `qstack-vision`
+  for vision update and explicit approval, then return to `qstack-design` for
+  updated `design.md` and fresh explicit design approval.
+- Feedback requires editing `design.md` while `vision.md` stays unchanged ->
+  update `design.md`, complete selected Pre-approval review mode, and get fresh
+  explicit human design approval before routing to `qstack-build`.
+- Inspection shows `design.md` needs no edit -> leave `design.md` unchanged.
+  Existing design approval remains valid. Route to `qstack-build` if code or
+  build steps still need work; otherwise return to `qstack-review` to continue
+  human direction.
 
 Keep the design as short as it can be while still answering the build-phase
 questions.

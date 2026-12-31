@@ -8,13 +8,13 @@ It compresses a normal SDLC into a loop:
 
 ```text
 vision -> design -> build -> review -> deploy
-    ^        ^                  |
-    |        +-- small changes -+
-    +------------ scope changes -+
 ```
 
-The loop runs from review back to design for small technical changes, and back
-to vision when feedback changes the goal or scope.
+From review, build-only work that changes neither approved document loops back
+to build under existing design approval. Changes to `design.md` go back to
+design and need fresh explicit design approval before build. Changes to
+`vision.md` go back to vision for explicit approval, then design update and
+fresh explicit design approval before build.
 
 ## Principles
 
@@ -24,7 +24,8 @@ to vision when feedback changes the goal or scope.
 - **Human-gated design.** The vision must be approved before design starts, and
   the design must be approved before build starts. The design phase then turns
   the approved vision into a technical design that says exactly how the thing
-  will be built.
+  will be built. Editing an approved `vision.md` or `design.md` requires fresh
+  explicit human approval before downstream work resumes.
 - **Small code volume.** Prefer simple abstractions, boring patterns, and the
   smallest amount of code that makes the idea run. Avoid gold-plating.
 - **Review is automated plus human.** Unit tests and linting are the automated
@@ -101,7 +102,8 @@ artifacts organized by feature:
 - `agent-docs/<feature-slug>/build.md` - short maintainer notes when the
   codebase has no native documentation system.
 - `agent-docs/<feature-slug>/review-notes.md` - review feedback and decisions,
-  appended over time.
+  appended over time, plus a separate `Unapproved ideas` section that grants
+  no scope.
 - `README.md` - how to run the project, kept current during build and review.
 
 Each feature gets its own `agent-docs` subfolder in the repository QStack works

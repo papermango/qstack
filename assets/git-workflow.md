@@ -56,10 +56,11 @@ isolated without adding a heavyweight Git process.
 - Remove a task worktree and branch only after the task is integrated and clean
   and its branch is merged. Use normal safe deletion. Do not force-remove a
   worktree or force-delete a branch.
-- If a task is cancelled, has unrelated or uncommitted leftover work, fails
-  checks or integration, has merge conflicts, or cannot be cleaned safely,
-  preserve its branch and worktree and ask the human. Do not clean work
-  belonging to another running agent.
+- Keep task branches and worktrees unmerged whenever a task is cancelled, has
+  leftover uncommitted work, fails checks or integration, or conflicts.
+  Follow `qstack-build` Routing for reported `design.md` change blockers;
+  otherwise preserve and ask the human rather than discarding anything. Never
+  clean work belonging to another running agent.
 - Git worktrees are required for all build subagent tasks. If worktree creation
   fails, stop and explain the failure before merging or running more subagent
   writes. Do not move writers into a shared checkout unless the user explicitly

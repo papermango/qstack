@@ -34,7 +34,7 @@ agent-docs/<feature-slug>/review-notes.md
 | `agent-docs/<feature-slug>/vision.md` | Scoped idea, non-goals, and definition of done. | vision |
 | `agent-docs/<feature-slug>/design.md` | Technical design: what will be built and how. | design |
 | `agent-docs/<feature-slug>/build.md` | Short maintainer notes when the codebase has no native documentation system. | review |
-| `agent-docs/<feature-slug>/review-notes.md` | Human feedback and review decisions. | review |
+| `agent-docs/<feature-slug>/review-notes.md` | Human feedback and decisions, plus a separate Unapproved ideas section. | build/review |
 | `README.md` | How to install, run, test, and deploy the project. | build/review/deploy |
 
 All QStack documentation for a feature, including its initial build,
@@ -49,12 +49,17 @@ of one feature.
   changed rather than rewriting whole files.
 - Keep headings stable where possible. Stable text is friendlier to prompt
   caches than regenerated documents.
-- Append review notes instead of replacing them. Let the history of direction
-  changes remain visible.
-- After an implementation changes the plan, update the feature's `design.md` and
-  `README.md` in the same pass.
-- When a later change makes the maintenance documentation inaccurate, update
-  the native code documentation or `build.md` in the same pass.
+- Append human feedback and decisions in the main review notes section instead
+  of replacing them. Keep agent-raised feature ideas in a separate
+  `## Unapproved ideas` section with dates. Never treat those ideas as human
+  decisions or approval to build.
+- Never update `design.md` to match unapproved implementation changes. When a
+  design change is needed, pause affected work and route to `qstack-design` for
+  fresh explicit human design approval before building it.
+- Update `README.md` on the feature branch only when approved implementation
+  changes install, run, test, or deploy instructions in `README.md`.
+- When a later approved change makes the maintenance documentation inaccurate,
+  update the native code documentation or `build.md` in the same pass.
 
 ## Maintenance docs
 
