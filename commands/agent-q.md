@@ -15,8 +15,10 @@ The user invoked this command with: $ARGUMENTS
 ## Workflow
 
 1. Load the `qstack` skill and apply its stage dispatch policy.
-2. Treat `$ARGUMENTS` as the seed task or idea. If the intended repo, target
-   project, or feature slug is unclear, ask only the questions needed to start.
+2. Treat `$ARGUMENTS` as the seed task or idea. Target repo is the current Git
+   repo root unless the user named a different repository path (ask once before
+   writing if that named target is invalid or ambiguous). Choose the feature
+   slug and subfolder using `qstack`'s Feature docs rules.
 3. Run `qstack-vision` in the main agent and write the feature's
    `agent-docs/<feature-slug>/vision.md`.
 4. Wait for the human's explicit approval of the vision. Do not start design

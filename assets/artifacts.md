@@ -8,15 +8,19 @@ inline code comments.
 
 ## Feature docs location
 
-QStack creates `agent-docs/` in the root of the repository it is working in and
-creates one subfolder per feature. The feature slug is a short, lowercase,
-kebab-case name such as `dark-mode` or `user-signup`. Choose or confirm the
-slug at the start of a loop, and keep the same slug for later enhancements and
-bugfixes that belong to the same feature.
+QStack creates `agent-docs/` in the root of the target Git repository and one
+subfolder per feature. The feature slug is a short, lowercase, kebab-case name
+such as `dark-mode` or `user-signup`. Use a user-given slug or a proposed slug
+approved at the Vision gate, and keep that slug for later enhancements and
+bugfixes to the same feature. If the human changes the slug before the first
+vision push, rename branch and folder together under `qstack` rules.
 
-When starting from an enhancement or bugfix, first find the existing feature
-subfolder. If its ownership is unclear, ask the human before creating a new
-feature subfolder.
+For an enhancement or bugfix, first look for an existing `agent-docs/` folder
+whose `vision.md` is the same feature (or that the user explicitly named).
+Reuse its slug. If a proposed new slug folder already exists for a different
+feature, or whether it is the same feature is unclear, ask the human before
+writing any file. Never overwrite another feature's folder or choose a
+different slug without asking.
 
 For a feature slug of `<feature-slug>`, use:
 

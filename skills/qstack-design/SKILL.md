@@ -22,14 +22,17 @@ subagent `vision.md`, the exact `design.md` output path, permission to write onl
 
 Wait for the drafting subagent to finish and verify that `design.md` exists. Do
 not edit `design.md` while the subagent is writing it. Inspect the returned draft
-and resolve with the user any decisions the subagent returned for human choice
-before pre-approval review.
+and resolve with the user any vision, external, or explicitly requested choice
+questions the subagent returned before pre-approval review.
 
 If you are inside the dispatched drafting subagent, follow Outcomes and steps 1
-through 4 of Process to write `design.md`. Return any decision that needs the
-human to choose to the main agent in your final response instead of asking the
-human directly. Do not run EGM, dispatch subagents, or ask for human approval.
-The main agent owns pre-approval review and the design gate.
+through 4 of Process to write `design.md`, with one exception: instead of asking
+the human directly for any question listed in step 4 (vision-changing, external
+preference, or user-requested option choices), return those questions and
+options to the main agent in your final response. Decide other technical design
+choices yourself and note alternatives briefly in `design.md`. Do not run EGM,
+dispatch subagents, or ask for human approval. Main agent owns pre-approval
+review and the design gate.
 
 Apply [unslop](../unslop/SKILL.md) to `design.md` and later design updates.
 
@@ -91,11 +94,22 @@ packages from package managers over rolling your own implementation.
 ## Process
 
 1. Read the feature's `agent-docs/<feature-slug>/vision.md`.
-2. Inspect the existing repo enough to make concrete file and command choices.
+2. Inspect the repo's package manifests and lockfiles, command sources
+   (`README.md`, package scripts, task files, or CI config for run, build, test,
+   and lint), and existing source and test files or directories touched by the
+   planned layout and interfaces. Stop when every stack, file path, interface,
+   and command choice is backed by a file or command found in the repo or
+   marked as a new file to create.
 3. Write the design to the feature's `agent-docs/<feature-slug>/design.md`,
    not as a chat dump.
-4. When a decision has more than one reasonable answer, present the tradeoffs
-   briefly and let the human choose. Decide obvious mechanical details yourself.
+4. Make technical design choices within approved `vision.md` and note
+   alternatives or tradeoffs briefly in the relevant `design.md` sections so
+   the human can judge them at the Design gate. Ask the human during design
+   only when a choice requires changing a `vision.md` field (route to
+   `qstack-vision`), depends on external facts or preferences only the human
+   knows (accounts or credentials, paid services or budget, hosting or vendor
+   constraints, or data policies not in the repo), or the human explicitly
+   asked to choose between options.
 5. Complete the selected mode in Pre-approval review, then ask the human to
    approve the design before handing off to `qstack-build`.
 

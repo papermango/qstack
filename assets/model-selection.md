@@ -41,9 +41,13 @@ apply only the provider section available in the current environment.
 - Explain any fallback or version upgrade, including requested model,
   selected model, and reason. Do not rewrite this preference file
   automatically.
-- If availability cannot be checked, a successor is ambiguous, or no eligible
-  model or newer version exists, stop and explain what is missing. Ask the
-  user to choose how to proceed rather than silently choosing another family.
+- If availability cannot be checked or no eligible model or newer version
+  exists, stop and explain what is missing and ask the user how to proceed.
+  Also stop and ask when a successor is ambiguous: no single newest version
+  exists for the chosen family and preserved tier because two or more live IDs
+  tie at the newest version, or the variant/tier suffix cannot be matched to
+  a single successor ID. Never silently pick one of those tied or ambiguous
+  IDs.
 - A blank selection still means inherit the session model. Never version
   upgrade a blank selection.
 

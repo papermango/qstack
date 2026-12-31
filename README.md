@@ -145,7 +145,10 @@ Or kick off the whole lifecycle with the slash command:
 /agent-q build me a navbar for my website
 ```
 
-Each phase can also be used on its own when only that phase needs attention.
+Each phase can also be used on its own when the user explicitly asks for that
+phase, and it still enforces its upstream approval gates. When continuing
+QStack without naming a phase, QStack resumes at the first unsatisfied stage
+from existing approved artifacts (vision, design, build, review, then deploy).
 
 ## Installing in OpenCode
 

@@ -37,21 +37,39 @@ vision -> design -> build -> review -> deploy
 
 ## Feature docs
 
-QStack works against the repository selected for the task and creates
-`agent-docs/` in that repository's root. Each feature gets a stable kebab-case
-subfolder, for example `agent-docs/dark-mode/`. Keep that feature's `vision.md`,
-`design.md`, `build.md` when present, and `review-notes.md` in the same
-subfolder across the initial build, enhancements, and bugfixes.
+Target repo is the current working directory's Git root unless the user
+explicitly named a different repository path. If a user-named target is
+missing, is not a Git repository, or multiple targets are ambiguous, ask once
+before creating files or branches.
 
-When the codebase has no native documentation system, the feature subfolder
-also gets a short `build.md` next to `design.md`.
+Create `agent-docs/` in that repository's root with one feature subfolder per
+feature named by a stable kebab-case `<slug>`. Keep `vision.md`, `design.md`,
+`build.md` when present, and `review-notes.md` in that folder across initial
+build, enhancements, and bugfixes. When the codebase has no native
+documentation system, the subfolder also gets a `build.md` next to `design.md`.
+Do not invent a different docs convention.
 
-If the feature slug or target repository is unclear, ask the human before
-creating documentation. Do not invent a different docs convention.
+Choose `<slug>` and its folder in this order:
 
-For an enhancement or bugfix, look for the existing feature subfolder before
-creating a new one. Ask only if the docs do not make its feature ownership
-clear.
+1. Use a slug the user gave, or the single existing `agent-docs/<slug>/` folder
+   whose `vision.md` matches the feature the user explicitly named to enhance
+   or fix.
+2. Otherwise propose a kebab-case slug from the feature name. When
+   `agent-docs/<slug>/` does not exist, use it for a new folder without a
+   separate pre-question. Include the slug and `agent-docs/<slug>/` path in the
+   Vision gate prompt so the human approves it together with `vision.md`.
+3. If that proposed folder already exists for a different feature, or it is
+   unclear whether its `vision.md` is the same feature, stop and ask the human
+   for the existing slug to reuse or a new slug. Never overwrite another
+   feature's docs or pick a near-duplicate slug silently.
+
+Create or reuse the feature branch with `<slug>` before writing feature
+artifacts under `git-workflow`. Before the first vision commit and push, if
+the human requests a different slug at the Vision gate, rename the local
+branch with `git branch -m <new-branch>` and move the `agent-docs` folder
+together to the new slug (feature sync pushes happen only after vision
+approval). After first push or on an
+existing branch, ask before changing slugs or moving folders.
 
 ## Stage dispatch
 
@@ -109,8 +127,20 @@ For mixed feedback, apply the highest matching branch first:
    test and lint, and push the final feature commit, then route to
    `qstack-deploy` with the PR number, URL, and approved HEAD commit SHA.
 
-Start with `qstack-vision` for a new idea. Invoke individual phase skills when
-only that phase needs attention.
+If the user explicitly names or asks for a single phase, invoke that phase
+skill; it enforces its own upstream approval gates and routes upstream if they
+are not met.
+
+Otherwise start a new idea at `qstack-vision`. For an existing feature folder,
+resume at the first unsatisfied stage in this order:
+
+1. No approved `vision.md` -> `qstack-vision` (present or update existing
+   `vision.md` draft rather than regenerating it blindly).
+2. Approved `vision.md` and no approved `design.md` -> `qstack-design`.
+3. Approved `design.md` and approved build steps incomplete -> `qstack-build`.
+4. Build steps complete (or user asks for review) with no current review
+   approval -> `qstack-review`.
+5. Review approved and final commit pushed -> `qstack-deploy`.
 
 ## Working rules
 
