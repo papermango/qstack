@@ -8,19 +8,13 @@ environment.
 
 - Pick the provider that is available in the current session.
 - Route work by role, not just by phase:
-  - **Main agent:** vision, architectural design, cross-cutting review, and
+  - **Main agent:** vision, architectural design, review verification, and
     user-facing tradeoffs.
   - **Build subagent:** mechanical implementation, focused tests, lint fixes,
     file discovery, boilerplate, and simple refactors.
-  - **Review subagent:** an independent pass over a diff when fresh context is
-    useful.
 - Prefer smaller or faster models for build subagents.
 - A blank selection means "inherit the current model." Fill in an explicit
   model only when the default is not the right choice.
-- For review, weigh the cost-savings benefit of a fresh review subagent against
-  relying on the cache history of a build or main agent. Use a review subagent
-  when the item is complex, needs independent testing or verification, or a
-  refactor is in play.
 
 ## Availability and version upgrades
 
@@ -29,7 +23,7 @@ environment.
   list. Use exact IDs returned by the environment; never invent an ID.
 - Try the configured model first, then its listed fallbacks in order. Apply
   the role, provider, task, and time-window conditions before choosing a
-  fallback. A risk-heavy escalation remains conditional on the task.
+  fallback.
 - If none of the eligible listed models is available, look for newer versions
   in the same provider and model family. Prefer the newest available version
   of the first eligible family in the configured order. Preserve the variant
@@ -65,12 +59,6 @@ environment.
 - **Model:** `gpt-6-luna` (default), `gpt-6.1-terra` (fallback)
 - **Notes:** Lean `gpt-6-luna`. Use `gpt-6.1-terra` when the build task is
   longer or needs a bit more capability.
-
-### Review subagent
-
-- **Model:** `gpt-6.1-terra` (default), `gpt-6.2-sol` (escalation)
-- **Notes:** Default to `gpt-6.1-terra` for routine independent checks.
-  Escalate to `gpt-6.2-sol` only for architectural or risk-heavy review.
 
 ## OpenCode Go provider
 
@@ -141,14 +129,3 @@ opencode-go/subq-savant-1.5
   - Off-peak: `opencode-go/deepseek-v4.1-flash`
 - **Notes:** Prefer the cheapest model that fits the task. DeepSeek off-peak
   hours are 0100-0400 and 0600-1000 UTC on weekdays.
-
-### Review subagent
-
-- **Model:**
-  - Default: `opencode-go/glm-5.3-flash`
-  - Comparable-priced candidate: `opencode-go/subq-savant-1.5`
-  - High-cost escalation: `opencode-go/gpt-6-luna`
-- **Notes:** Default to GLM-5.3 Flash for routine independent review. SubQ
-  Savant 1.5 is close to GLM-5.3 Flash in price, so use it when it is a better
-  fit for the review task. Escalate to GPT-6 Luna only when a high-stakes
-  review justifies the extra cost.

@@ -20,7 +20,7 @@ Main model:
 
 - vision and scope decisions;
 - architectural design;
-- cross-cutting review;
+- review verification;
 - user-facing direction and tradeoffs.
 
 Smaller model or scoped subagent:

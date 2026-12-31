@@ -63,8 +63,13 @@ For each implementation step:
 
 ## Routing
 
+Build checks each slice in the Increment loop. Enter review for the integrated
+pass after all steps complete, or earlier only on explicit user request:
+
 - Increment complete -> continue to the next step.
-- All steps complete -> `qstack-review`.
+- All steps in `design.md` complete -> `qstack-review`.
+- Explicit user request to review progress, run checks, or try the app ->
+  `qstack-review` early.
 - Implementation reveals a flawed design -> stop and route to
   `qstack-design`.
 

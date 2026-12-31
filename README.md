@@ -72,7 +72,7 @@ qstack/
 │   ├── qstack-vision/       # main-agent scoped intent and boundaries
 │   ├── qstack-design/       # technical design document, inline or via subagent
 │   ├── qstack-build/        # main-agent orchestration plus build subagents
-│   ├── qstack-review/       # fresh-context subagent plus human feedback
+│   ├── qstack-review/       # automated checks plus human feedback
 │   ├── qstack-deploy/       # main-agent project handoff
 │   └── unslop/              # remove AI writing patterns from docs and comments
 └── README.md
@@ -87,7 +87,7 @@ qstack/
 | `qstack-vision` | Clarify intent, desire, and scope boundaries in the main agent. |
 | `qstack-design` | Turn an explicitly approved vision into a technical design document inline or via subagents. |
 | `qstack-build` | Orchestrate implementation and dispatch build subagents. |
-| `qstack-review` | Run fresh-context checks, collect human direction, and add short maintenance docs. |
+| `qstack-review` | Run automated checks, get the app running, collect human direction, and add short maintenance docs. |
 | `qstack-deploy` | Merge or hand off the finished project in the main agent. |
 | `unslop` | Remove AI writing patterns from all QStack docs and inline comments. |
 
@@ -227,7 +227,8 @@ needs them.
 ## Release
 
 QStack v1.0 provides a scoped build workflow with human vision and design
-approvals, provider-aware model routing, code review, and maintenance docs.
+approvals, provider-aware model routing, automated checks, human feedback, and
+maintenance docs.
 Deployment stays limited to project-specific handoff guidance. Repository
 automation, CI setup, and full lifecycle orchestration are outside its scope.
 

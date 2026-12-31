@@ -1,29 +1,42 @@
 ---
 name: qstack-review
-description: Run automated checks, a human feedback loop, and short maintenance documentation for a QStack build, and get the app running so the human can see it. Use after a build increment or whenever direction is needed.
+description: Run automated checks, get the app running, and collect human direction, then write short maintenance documentation. Use after all QStack build steps complete or when the user explicitly asks to review progress, run checks, or try the app.
 ---
 
 # QStack Review
 
-Review combines automated verification with human direction. It is not formal
-QA unless the project genuinely needs formal QA.
+Review verifies a build through automated checks and human direction. It does
+not perform code or diff review, and it never dispatches a review subagent. It
+is not formal QA unless the project genuinely needs formal QA.
 
-## Run location
+## Run in the main agent
 
-- Run review in a fresh review subagent using `qstack-dispatch` when independent
-  context matters.
-- If the build was so small that the build subagent can review its own work,
-  the build subagent may run the automated side and return the summary to the
-  main agent.
-- The human side of review stays in the main agent.
+Review runs in the main agent. The main agent runs automated checks, gets the
+app running for the human, talks to the human, updates `review-notes.md`, and
+writes maintenance docs. Do not dispatch subagents from review, and do not ask
+build subagents to review their own work or each other's work.
 
 ## Automated side
 
+Review checks the behavior built so far in the current build pass, across all
+increments built so far. After all build steps complete, this is the whole
+feature pass.
+
 1. Run the focused tests, then the full test command.
 2. Run lint.
-3. Fix failures in the smallest change possible.
-4. Check that coverage is reasonably comprehensive for the behavior shipped in
-   this increment.
+3. Check that coverage is reasonably comprehensive for the behavior built so
+   far in this pass.
+
+Fix failures in the main agent only when the fix does not change `design.md`.
+The approved architecture, data model, public interfaces, routes, commands,
+file layout, and implementation steps must stay accurate without edits. Do not
+make checks pass by deleting or weakening tests, skipping checks, or lowering
+coverage or lint thresholds.
+
+After each fix, rerun the failed check, then repeat steps 1 through 3 above. If
+a fix requires editing `design.md`, stop and route to `qstack-design`. Continue
+implementation only after explicit design approval. Route scope or
+product-direction changes to `qstack-vision`.
 
 ## Human side
 
@@ -54,6 +67,8 @@ comments.
    points. Do not duplicate `design.md`, `README.md`, or obvious code.
 
 ## Routing
+
+After collecting human direction, route as follows:
 
 - Small technical correction -> `qstack-design`; after explicit design
   approval, continue to `qstack-build`.

@@ -77,8 +77,7 @@ for subagent dispatch defaults:
   and pre-approval review.
 - **Build:** main agent orchestrates and dispatches build subagents for
   mechanical or parallel work.
-- **Review:** fresh review subagent, unless the build was small enough for the
-  build subagent to review its own work.
+- **Review:** main agent, no subagent.
 - **Deploy:** main agent, no subagent.
 
 ## Parallel dispatch

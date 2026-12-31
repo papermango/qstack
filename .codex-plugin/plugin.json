@@ -1,7 +1,7 @@
 {
   "name": "qstack",
   "version": "1.0.0",
-  "description": "A scoped build tool for side projects and experiments, with design approvals, model routing, code review, and light handoff guidance.",
+  "description": "A scoped build tool for side projects and experiments, with design approvals, model routing, automated checks, human feedback, and light handoff guidance.",
   "author": {
     "name": "Parth Deshmukh"
   },

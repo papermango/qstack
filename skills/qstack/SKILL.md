@@ -58,8 +58,7 @@ clear.
   [qstack-design](../qstack-design/SKILL.md).
 - **Build:** the main agent orchestrates. Dispatch build subagents for
   mechanical or parallel work.
-- **Review:** run in a fresh review subagent unless the build was so small that
-  the build subagent can review its own work.
+- **Review:** run in the main agent. Do not dispatch a subagent.
 - **Deploy:** run in the main agent. Do not dispatch a subagent.
 
 ## Gates
