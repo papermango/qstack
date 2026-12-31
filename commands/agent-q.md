@@ -31,11 +31,10 @@ The user invoked this command with: $ARGUMENTS
 8. Run `qstack-review` to open or update the PR into the parent branch, run
    automated checks, make the app runnable, and get explicit human review
    approval for handoff.
-9. Only after review approval, finish maintenance docs and review notes in
-   `qstack-review`, pass test and lint after those updates, and commit and push
-   the final PR head. Use the codebase's native documentation system when one
-   applies, otherwise write `agent-docs/<feature-slug>/build.md` next to
-   `design.md`. Apply `unslop` to generated docs and inline comments.
+9. Only after review approval, finish maintenance docs and review notes under
+   `qstack-review`'s Maintenance docs rules (`build.md` plus updates to any
+   affected existing native doc comments), pass post-doc checks, and commit and
+   push the final PR head. Apply `unslop` to generated docs and inline comments.
 10. Run `qstack-deploy` in the main agent with the PR number and approved head
     SHA. It verifies PR checks and `MERGEABLE` state, gets explicit human close
     approval, merges the exact approved head with `gh pr merge` and

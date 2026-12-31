@@ -78,14 +78,17 @@ Review has two sides:
    but they should cover the important behavior and edge cases of the current
    increment.
 2. **Human.** The user provides feedback, steers vision or design, and gives
-   explicit review approval for handoff. This is not formal QA. Formal QA is
-   used only when the project genuinely needs it.
+   explicit review approval for handoff.
 
-Review must make the work visible and reviewable:
+Review must make the work visible and reviewable under the local run rules in
+`qstack-review`:
 
-- run the app or service locally when possible;
-- otherwise provide exact commands for the human to run it locally;
-- use localhost or an existing preview the human can access;
+- run the app locally when the documented run command and local prerequisites
+  exist, or run a documented CLI smoke command for non-server tools;
+- give exact local run commands instead of a live run only after a failed local
+  attempt or a named missing local prerequisite, stating the blocker;
+- use localhost or an already running preview the human can access (publishing
+  a new preview requires explicit human approval);
 - give the human the feature PR URL opened or updated into the parent branch.
 
 Feature branch pushes to the recorded remote are normal loop sync under
@@ -104,11 +107,11 @@ preserving meaning and matching the codebase's tone.
 ## Maintenance docs
 
 After explicit human review approval, and before the final feature-branch push
-that goes into PR close, add a short documentation pass for future agents
-and the people maintaining the code. Fit the codebase's existing
-conventions: use its documentation system, such as Javadoc, docstrings, JSDoc,
-rustdoc, or Go doc comments, when one applies. If no such system applies, write
-`agent-docs/<feature-slug>/build.md` next to `design.md`.
+that goes into PR close, write or update `agent-docs/<feature-slug>/build.md`
+next to `design.md` for every feature under Maintenance docs in `qstack-review`.
+Also update any existing native doc comments (Javadoc, docstrings, JSDoc,
+rustdoc, or Go doc comments) on touched symbols whose documented signature,
+contract, or behavior changed.
 
 Focus on what is hard to recover from reading the code: entry points,
 non-obvious decisions, invariants, gotchas, and extension points. Do not
@@ -133,4 +136,6 @@ project does not need.
 
 ## AI efficiency
 
-Read [ai-usage.md](ai-usage.md) before a long build or review session.
+Apply [ai-usage.md](ai-usage.md) during build and review. Read it immediately
+before the first `qstack-build` slice starts under `qstack`'s Shared guidance
+rules.

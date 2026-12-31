@@ -11,53 +11,62 @@ rolling your own version of the same thing.
 
 Use a package when:
 
-- it solves a non-trivial part of the problem;
-- it is maintained and has a reasonable install path;
-- its API fits the project without forcing a large architecture;
-- for smaller utilities, it is reasonably easy to replace later.
+- it replaces protocol, format, or algorithm code you would otherwise write and
+  test yourself;
+- it is maintained (not archived or deprecated in its registry or repo) and
+  installs with the project's package manager;
+- its API works with the chosen architecture without adding extra services or
+  layers;
+- for single-purpose helpers, a thin wrapper can swap it out later without
+  changing callers.
 
-Foundational packages such as `numpy` and `pandas` should always be used when
-they fit, even when rebuilding them would be impossible. Do not gate those
-choices on whether they could be replaced.
+Foundational data and ML packages such as `numpy` and `pandas` are standard for
+array, dataframe, and tensor work. Use them for that domain work instead of
+rebuilding the algorithms, and do not reject them for being hard to replace.
 
-Do not pull in a package just because it exists. Each dependency is a maintenance
-and upgrade cost.
+Add a package for capabilities in the design steps, not for hypothetical future
+features. Each dependency is a maintenance and upgrade cost.
 
 ## Implementation strategy
 
-Start with the simplest strategy that can ship the first runnable slice:
+Start with a strategy that ships the first runnable slice from `vision.md`:
 
-1. **Walking skeleton first.** Stand up the smallest end-to-end path before
-   filling in details.
+1. **Walking skeleton first.** Stand up one end-to-end path before filling in
+   details.
 2. **Vertical slices over horizontal layers.** Build one user-visible slice
    through the stack, then add the next slice.
-3. **Grow the architecture.** Start with a single process or simple service.
-   Split modules, services, queues, or databases only when the project needs
-   them.
-4. **Use boring defaults.** Pick standard project layouts, standard libraries,
-   and standard deployment shapes unless the vision says otherwise.
+3. **Grow the architecture.** Start with one process or one service. Split
+   modules, services, queues, or databases only when an approved `vision.md` or
+   `design.md` requirement calls for them.
+4. **Use ecosystem defaults.** Pick default project layouts for the framework,
+   standard libraries, and standard deployment shapes unless `vision.md` says
+   otherwise.
 5. **Defer optimization and scale concerns.** Make it correct and runnable
-   first; optimize only where the current design shows a real bottleneck.
+   first; optimize only where a measurement shows a bottleneck against a target
+   stated in `vision.md` or `design.md`.
 
 ## Tech stack selection
 
-Choose the stack for the project shape, not from familiarity alone. Prefer the
-smallest stack that fits the vision and the human's run/deploy environment.
+Choose the stack for the project shape and `vision.md`, not familiarity alone.
+When two stacks meet the same vision and run environment, prefer the one with
+fewer frameworks and package managers.
 
 | Project shape | Common stack | Good package-manager starting points |
 | --- | --- | --- |
-| Small CLI or script | Python, Node.js/TypeScript, Go, or Rust | `click`, `typer`, `argparse`; `commander`; `cobra`; `clap` |
+| CLI or script | Python, Node.js/TypeScript, Go, or Rust | `click`, `typer`, `argparse`; `commander`; `cobra`; `clap` |
 | Local web app | Next.js/Remix/React, Flask/FastAPI, Express/Fastify, Rails, or Laravel | framework CLI, `sqlite`, `sqlalchemy`, `prisma`, `drizzle`, `auth` library |
 | API or service | FastAPI, Express/Fastify, Go `net/http`/`chi`, or Rails | `uvicorn`, `pydantic`, `zod`, `pg`, `gorm`, `sqlx` |
 | Data analysis or ML experiment | Python | `pandas`, `polars`, `numpy`, `scikit-learn`, `streamlit`, `gradio` |
 | Automation or bot | Python or Node.js/TypeScript | provider SDKs, `requests`, `httpx`, `cron` or platform scheduler |
 | Mobile or desktop | Swift/Kotlin, Flutter, Tauri, or Electron | framework/package manager defaults |
 
-When a stack is not obvious:
+When `vision.md` and the repo do not already fix the stack:
 
 - match the language and tooling already present in the repo;
-- prefer the stack the human can run and deploy most easily;
-- keep the number of languages and package managers low;
+- prefer the stack with fewer documented install and setup steps on the human's
+  run and deploy environment;
+- use one language and one package manager unless the repo or vision already
+  uses more;
 - record the exact package-manager command and lockfile in the feature's
   `design.md`.
 
@@ -66,23 +75,26 @@ When a stack is not obvious:
 Before adding a dependency:
 
 - [ ] Is it installable from the project's existing package manager?
-- [ ] Does it solve a real part of the problem rather than a hypothetical need?
-- [ ] Is it actively maintained enough for a short-lived side project?
-- [ ] Does it avoid pulling in a large framework the project does not need?
-- [ ] Would writing a small amount of code be simpler and easier to maintain?
+- [ ] Does a step in approved `design.md` use what this package provides?
+- [ ] Is it free of deprecation or archived status in its registry or repo?
+- [ ] Does it avoid adding framework layers or services no `design.md` step uses?
+- [ ] Would a direct standard-library call do the same job without a dependency?
 
 ## Non-goals
 
 Do not:
 
-- invent a custom framework, ORM, auth system, crypto, or data format when a
-  standard package exists;
-- introduce microservices, queues, or complex infrastructure before the design
-  requires them;
-- add a database, cache, or background worker just because a bigger project
-  would have one;
-- optimize for scale before the project has demonstrated a scale problem;
-- create a multi-package monorepo for a project that can live in one package.
+- invent a custom framework, ORM, auth system, or data format when an
+  established package exists, and never hand-roll cryptographic or
+  password-hashing algorithms;
+- introduce microservices, queues, or infrastructure not required by an
+  approved `vision.md` or `design.md` step;
+- add a database, cache, or background worker unless an approved `design.md`
+  step uses it;
+- optimize for scale before a measurement misses a scale target stated in
+  `vision.md` or `design.md`;
+- create a multi-package monorepo when `vision.md` has no separate package
+  release boundaries.
 
 ## Output
 

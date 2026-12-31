@@ -5,9 +5,8 @@ description: Open or update the feature PR, run automated checks, get the app ru
 
 # QStack Review
 
-Review verifies a build through automated checks and human direction. It does
-not perform code or diff review, and it never dispatches a review subagent. It
-is not formal QA unless the project genuinely needs formal QA.
+Review verifies a build through automated tests, lint, and human direction. It
+does not perform code or diff review, and it never dispatches a review subagent.
 
 ## Run in the main agent
 
@@ -35,9 +34,10 @@ Review checks the behavior built so far in the current build pass, across all
 increments built so far. After all build steps complete, this is the whole
 feature pass.
 
-1. Run the focused tests, then the full test command.
+1. Run the focused tests for the changes under review.
 2. Run lint.
-3. Check that coverage is reasonably comprehensive for the behavior built so
+3. Run the full test command from `design.md`.
+4. Check that coverage is reasonably comprehensive for the behavior built so
    far in this pass.
 
 Fix failures in the main agent only when the fix does not change `design.md`.
@@ -46,7 +46,7 @@ file layout, and implementation steps must stay accurate without edits. Do not
 make checks pass by deleting or weakening tests, skipping checks, or lowering
 coverage or lint thresholds.
 
-After each fix, rerun the failed check, then repeat steps 1 through 3 above. If
+After each fix, rerun the failed check, then repeat steps 1 through 4 above. If
 a fix requires editing `design.md`, stop that implementation work and route to
 `qstack-design` for update and fresh explicit human design approval before
 building it. If feedback changes `vision.md`, route to `qstack-vision` first
@@ -57,10 +57,24 @@ or notes updates so the remote PR matches the tested code.
 
 ## Human side
 
-1. Run the app locally when possible, or use an existing preview the human
-   can access. Otherwise, hand the human exact commands to run it locally.
-   Publishing a preview requires explicit human approval. QStack deploy only
-   closes the PR; it does not run production deployment commands.
+1. Make the work runnable for the human in this order:
+   - Attempt local run when `design.md` or `README.md` gives a run command,
+     required local runtimes and dependencies are installed, and startup
+     needs no unavailable external secrets or remote publishing. For a
+     server app, run on localhost or a free non-conflicting port, confirm the
+     process stays up or responds, and give the human the URL or port. For a
+     CLI or library without a server, run a documented smoke command from
+     `design.md` (such as `--help` or an example invocation) and show its
+     result and exact command.
+   - Otherwise, use an existing preview only if it is already running and
+     accessible to the human. Publishing a new preview requires explicit
+     human approval. QStack deploy only closes the PR and runs no production
+     deployment commands.
+   - Hand the human exact local run commands instead of a live run only after
+     an actual local attempt failed (report the error and command tried) or a
+     concrete local prerequisite is missing (name the missing secret or env
+     var, external service or database, runtime or SDK, or headless GUI block).
+     State that blocker next to the commands.
 2. Give the human the PR URL and summarize what changed, what is still rough,
    and what decision they can make next.
 3. Ask for feedback or explicit review approval for handoff. Append dated
@@ -84,22 +98,24 @@ feature branch for the approved implementation before routing to
 `qstack-deploy`. Apply [unslop](../unslop/SKILL.md) to maintenance docs, review
 notes, and inline comments.
 
-1. Follow the codebase's existing documentation conventions. If it uses a
-   system such as Javadoc, docstrings, JSDoc, rustdoc, or Go doc comments,
-   update those comments in the relevant source files.
-2. If the codebase has no applicable documentation system, write a short
-   `agent-docs/<feature-slug>/build.md` next to `design.md`.
-3. Focus on what a maintainer cannot quickly infer from the code: entry
-   points, non-obvious decisions and invariants, gotchas, and extension
-   points. Do not duplicate `design.md`, `README.md`, or obvious code.
+1. Write or update `agent-docs/<feature-slug>/build.md` next to `design.md`
+   using the Build outline in [artifacts](../../assets/artifacts.md) for every
+   feature. Keep it focused on what a maintainer cannot quickly infer from the
+   code: entry points, non-obvious decisions and invariants, gotchas, and
+   extension points. Do not duplicate `design.md`, `README.md`, or obvious code.
+2. Also update an existing native doc comment (Javadoc, docstring, JSDoc,
+   rustdoc, or Go doc comment) on a touched symbol when the approved change
+   alters the signature, contract, or behavior that comment documents. Match
+   the file's existing comment style. Do not add comment scaffolding as a
+   substitute for `build.md`.
 
 Also record the dated review approval and PR number in the main human decisions
-section of `review-notes.md`. After doc updates, run the test and lint commands
-from `design.md` on the feature branch. Maintenance doc-only edits (doc files or
-doc comments, no executable logic or test changes) do not invalidate review
-approval, but both commands must pass. If fixing a failure changes executable
-code or tests, review approval is invalidated; route the fix under Routing and
-run `qstack-review` again.
+section of `review-notes.md`. After doc updates, run lint, then the full test
+command from `design.md` on the feature branch. Maintenance doc-only edits (doc
+files or doc comments, no executable logic or test changes) do not invalidate
+review approval, but lint and full tests must pass. If fixing a failure changes
+executable code or tests, review approval is invalidated; route the fix under
+Routing and run `qstack-review` again.
 
 Commit the explicit doc and `review-notes.md` paths and push to the feature
 branch under `git-workflow`. Capture `git rev-parse HEAD` and pass that commit

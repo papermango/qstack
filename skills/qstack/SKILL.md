@@ -5,19 +5,43 @@ description: Run QStack's compressed vision - design - build - review - deploy l
 
 # QStack
 
-QStack is a low-ceremony build loop for side projects and experiments. It
-intentionally skips user stories and formal QA, but keeps enough scope and
-verification that the work stays understandable and maintainable.
+QStack is a low-ceremony build loop for side projects and experiments. It uses
+short scoped visions instead of user stories and keeps scope and verification
+clear enough that the work stays understandable and maintainable.
 
-Read the shared guidance before starting:
+## Shared guidance
+
+Asset files are Markdown files read with file tools. Skill files load as full
+`SKILL.md` bodies when invoked through the environment's skill mechanism (or
+read only when no skill mechanism exists). Skill links do not auto-load files
+until invoked or read, and a skill body never loads partially.
+
+Read these asset files once at QStack start before creating branches or feature
+files, and re-read only if a file changes on disk:
 
 - [principles](../../assets/principles.md)
 - [artifacts](../../assets/artifacts.md)
 - [git-workflow](../../assets/git-workflow.md)
-- [ai-usage](../../assets/ai-usage.md)
-- [model-selection](../../assets/model-selection.md)
-- [qstack-dispatch](../qstack-dispatch/SKILL.md)
-- [unslop](../unslop/SKILL.md)
+
+Read these remaining asset files on the stated event only, once per session
+unless the file changes on disk:
+
+- [ai-usage](../../assets/ai-usage.md): immediately before the first
+  `qstack-build` slice starts; apply through build and review.
+- [model-selection](../../assets/model-selection.md): only when resolving an
+  exact model ID for a subagent or a user-requested model choice (apply only
+  the current provider's section).
+- [stack-and-strategy](../qstack-design/references/stack-and-strategy.md):
+  while `qstack-design` writes or updates implementation strategy and tech
+  stack sections.
+
+Invoke these skills at these events only. Each loads the full `SKILL.md` once;
+do not invoke or read a loaded skill again unless its file changes on disk:
+
+- `qstack-dispatch`: immediately before dispatching a subagent (invoke via the
+  skill mechanism when available, otherwise read `../qstack-dispatch/SKILL.md`).
+- `unslop`: before the first write or edit of a QStack doc or code comment in
+  the session, then apply to all later docs and comments.
 
 ## Loop
 
@@ -44,10 +68,9 @@ before creating files or branches.
 
 Create `agent-docs/` in that repository's root with one feature subfolder per
 feature named by a stable kebab-case `<slug>`. Keep `vision.md`, `design.md`,
-`build.md` when present, and `review-notes.md` in that folder across initial
-build, enhancements, and bugfixes. When the codebase has no native
-documentation system, the subfolder also gets a `build.md` next to `design.md`.
-Do not invent a different docs convention.
+and `review-notes.md` in that folder, and write `build.md` next to `design.md`
+after review approval, carrying them across initial build, enhancements, and
+bugfixes. Do not invent a different docs convention.
 
 Choose `<slug>` and its folder in this order:
 
@@ -156,9 +179,9 @@ resume at the first unsatisfied stage in this order:
 - Respect vision, design, and review approval gates. Review approval never
   merges the PR. Only `qstack-deploy`'s explicit close approval merges the
   approved PR head via `gh pr merge`, after PR checks pass.
-- Write or update maintenance documentation after explicit review approval,
-  pass post-doc test and lint, and push before PR close, using the codebase's
-  native documentation system when available, or `build.md` when none applies.
+- After explicit review approval, follow Maintenance docs in `qstack-review`
+  (write `build.md` for every feature and update affected existing native doc
+  comments), pass post-doc lint and full tests, and push before PR close.
 - Apply [unslop](../unslop/SKILL.md) to all QStack docs and inline comments.
 - Do not add process the current project does not need.
 - Prefer small diffs and simple code over completeness for its own sake.

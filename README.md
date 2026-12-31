@@ -18,9 +18,9 @@ fresh explicit design approval before build.
 
 ## Principles
 
-- **Scoped, not bureaucratic.** No user stories and no formal QA process. Each
-  idea still gets a short vision that clarifies intent, desire, boundaries,
-  non-goals, and a definition of done.
+- **Scoped, not bureaucratic.** No user stories. Each idea gets a short vision
+  that clarifies intent, desire, boundaries, non-goals, and a definition of
+  done.
 - **Human-gated design.** The vision must be approved before design starts, and
   the design must be approved before build starts. The design phase then turns
   the approved vision into a technical design that says exactly how the thing
@@ -30,13 +30,14 @@ fresh explicit design approval before build.
   smallest amount of code that makes the idea run. Avoid gold-plating.
 - **Review is automated plus human.** Unit tests and linting are the automated
   side and should be reasonably comprehensive. The human side is feedback and
-  direction, not formal QA unless it is genuinely required.
-- **Make it run during review.** Run the app locally, use an existing preview,
-  or hand the human exact commands to run it locally. Publishing a preview or
-  deploying to production requires explicit human approval.
-- **Maintainer docs.** After explicit human review approval, add short docs
-  using the codebase's native conventions, such as Javadoc, or `build.md` next
-  to `design.md` when none applies, and push them to the PR branch.
+  direction on the running app and PR.
+- **Make it run during review.** Run the app locally when local prerequisites
+  exist (or a CLI smoke command), use an already running preview, or give exact
+  commands with the concrete blocker after a failed attempt or missing local
+  prerequisite. Publishing a new preview requires explicit human approval.
+- **Maintainer docs.** After explicit human review approval, write `build.md`
+  next to `design.md` and update any existing native doc comments affected by
+  the change, then push them to the PR branch.
 - **Plain writing.** Apply the `unslop` skill to all QStack docs and inline
   comments.
 - **Deploy closes the PR.** After explicit close approval, QStack merges the PR
@@ -100,8 +101,8 @@ artifacts organized by feature:
 
 - `agent-docs/<feature-slug>/vision.md` - scoped idea and boundaries.
 - `agent-docs/<feature-slug>/design.md` - the technical design.
-- `agent-docs/<feature-slug>/build.md` - short maintainer notes when the
-  codebase has no native documentation system.
+- `agent-docs/<feature-slug>/build.md` - short maintainer notes written after
+  review approval for every feature.
 - `agent-docs/<feature-slug>/review-notes.md` - review feedback and decisions,
   appended over time, plus a separate `Unapproved ideas` section that grants
   no scope.
@@ -110,11 +111,11 @@ artifacts organized by feature:
 Each feature gets its own `agent-docs` subfolder in the repository QStack works
 in. Later enhancements and bugfixes to that feature use the same subfolder.
 
-After the human gives explicit review approval for handoff, QStack documents
-the approved implementation for future agents and maintainers. It updates the
-codebase's native documentation when one applies, or writes `build.md` next to
-`design.md` when none applies, then pushes them before PR close. The `unslop`
-skill applies to every generated document and inline comment.
+After the human gives explicit review approval for handoff, QStack writes
+`build.md` next to `design.md` and updates any existing native doc comments
+whose documented signature, contract, or behavior changed, then pushes them
+before PR close. The `unslop` skill applies to every generated document and
+inline comment.
 
 The exact templates and update rules are in
 [assets/artifacts.md](assets/artifacts.md).

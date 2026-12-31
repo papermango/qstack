@@ -31,10 +31,12 @@ When delegating in parallel:
 
 ## Verification ordering
 
-1. Run the narrowest relevant test first.
-2. Run the focused test file for the current increment.
-3. Run lint.
-4. Run the full test command when the increment is complete.
+Use this order for build and review checks:
+
+1. Run focused tests for the current change.
+2. Run lint.
+3. Run the full test command from `design.md` at slice or batch completion and
+   in review.
 
 Do not ask for exhaustive coverage. Ask for tests that protect the behavior the
 current increment actually implements.
@@ -44,5 +46,6 @@ current increment actually implements.
 - Keep `SKILL.md` instructions short.
 - Put detailed phase-specific material in the skill or shared resource that is
   relevant at that moment.
-- Do not load every reference at once. Read [artifacts.md](artifacts.md) when
-  starting a phase, and [principles.md](principles.md) when routing the loop.
+- Follow the asset-read and skill-invocation triggers in `qstack`'s Shared
+  guidance section. Do not re-invoke loaded skills or re-read loaded assets
+  unless the file changes on disk.

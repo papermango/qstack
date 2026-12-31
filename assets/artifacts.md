@@ -27,7 +27,7 @@ For a feature slug of `<feature-slug>`, use:
 ```text
 agent-docs/<feature-slug>/vision.md
 agent-docs/<feature-slug>/design.md
-agent-docs/<feature-slug>/build.md   # when no native code-docs system applies
+agent-docs/<feature-slug>/build.md   # written after review approval
 agent-docs/<feature-slug>/review-notes.md
 ```
 
@@ -37,7 +37,7 @@ agent-docs/<feature-slug>/review-notes.md
 | --- | --- | --- |
 | `agent-docs/<feature-slug>/vision.md` | Scoped idea, non-goals, and definition of done. | vision |
 | `agent-docs/<feature-slug>/design.md` | Technical design: what will be built and how. | design |
-| `agent-docs/<feature-slug>/build.md` | Short maintainer notes when the codebase has no native documentation system. | review |
+| `agent-docs/<feature-slug>/build.md` | Short maintainer notes written after review approval for every feature. | review |
 | `agent-docs/<feature-slug>/review-notes.md` | Human feedback and decisions, plus a separate Unapproved ideas section. | build/review |
 | `README.md` | How to install, run, test, and deploy the project. | build/review/deploy |
 
@@ -68,25 +68,26 @@ of one feature.
 ## Maintenance docs
 
 After explicit human review approval, and before the final feature-branch push
-that goes into PR close, add a short documentation pass for future agents
-and the people maintaining the code. Apply
-[unslop](../skills/unslop/SKILL.md) to this documentation.
+that goes into PR close, write or update
+`agent-docs/<feature-slug>/build.md` next to `design.md` for every feature.
+Apply [unslop](../skills/unslop/SKILL.md) to this documentation and to any
+updated code comments.
 
-Use the codebase's existing documentation system when one applies, such as
-Javadoc, docstrings, JSDoc, rustdoc, or Go doc comments. Match its placement,
-style, and level of detail in the source files.
-
-If the codebase has no applicable documentation system, write
-`agent-docs/<feature-slug>/build.md` next to `design.md`. Keep it focused on
-what a maintainer cannot quickly infer from the code:
-
-- the main entry points and how the modules fit together;
-- non-obvious decisions, constraints, and invariants;
-- gotchas and known limitations;
-- where to extend or change common behavior.
+1. Write `build.md` with the Build outline below. Keep it focused on what a
+   maintainer cannot quickly infer from the code:
+   - the main entry points and how the modules fit together;
+   - non-obvious decisions, constraints, and invariants;
+   - gotchas and known limitations;
+   - where to extend or change common behavior.
+2. Also update an existing native doc comment (Javadoc, docstring, JSDoc,
+   rustdoc, or Go doc comment) on a touched symbol whenever the approved
+   change alters the signature, contract, or behavior that comment documents.
+   Match the file's existing comment style. Do not write new comment
+   scaffolding as a substitute for `build.md`.
 
 Do not duplicate `design.md`, repeat `README.md` run instructions, or document
-obvious code.
+obvious code. Run post-doc checks as specified in Maintenance docs in
+`qstack-review`.
 
 ## Vision outline
 
@@ -139,7 +140,7 @@ the intent and desire.
 
 ## Build outline
 
-Use this outline when `build.md` is needed:
+Use this outline for every `build.md`:
 
 ```markdown
 # Build notes

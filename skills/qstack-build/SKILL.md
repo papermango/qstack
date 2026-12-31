@@ -101,7 +101,8 @@ feature branch under `git-workflow`. For each inline implementation step:
 1. Choose the smallest coherent slice from the design.
 2. Implement it with the fewest files and abstractions needed.
 3. Add focused unit tests for the behavior in that slice.
-4. Run the narrowest test first, then lint.
+4. Run focused tests for the slice, then lint, then the full test command from
+   `design.md`.
 5. Run or build the app to confirm the slice still works.
 6. Never edit `design.md` during build. Update `README.md` only on the feature
    branch when approved implementation changes what `README.md` documents.

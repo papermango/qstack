@@ -20,13 +20,14 @@ Deploy is main-agent work. Do not dispatch a subagent. Use `gh` CLI and follow
    `qstack-review`. If invoked without them, find the open PR for the feature
    branch into the recorded parent branch under the Pull request helper in
    `git-workflow`; you will get an exact head SHA to approve below.
-2. Confirm maintenance docs are current under the Maintenance docs rules in
-   `qstack-review` (native documentation system when available, otherwise
-   `build.md` next to `design.md`). If missing or stale, update docs in main on
-   the feature branch without changing executable code or test logic, run the
-   test and lint commands from `design.md`, commit explicit doc paths, and push
-   to the feature branch under `git-workflow`. Use the new pushed HEAD commit
-   SHA as the head to approve. Never edit files on feature branch after step 2.
+2. Confirm maintenance docs are current under Maintenance docs in
+   `qstack-review`: `build.md` exists next to `design.md` and is current, and
+   affected existing native doc comments are updated. If missing or stale,
+   update those docs in main on the feature branch without changing executable
+   code or test logic, run lint then the full test command from `design.md`,
+   commit explicit doc paths, and push under `git-workflow`. Use the new pushed
+   HEAD commit SHA as the head to approve. Never edit files on feature branch
+   after step 2.
 3. Read live PR state with
    `gh pr view <number> --json number,url,state,baseRefName,headRefName,headRefOid,mergeable`
    and check runs with `gh pr checks <number>` (add `--repo` when needed):

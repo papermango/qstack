@@ -77,14 +77,14 @@ into the parent branch through a pull request.
      the task's assigned write scope. Commit only the task's scoped changes on
      the task branch when commits are needed for integration, never unrelated
      work or commits directly to the base branch.
-  2. Main agent runs the test and lint commands from `design.md` inside the
-     task worktree. Merge only when both pass. Main fixes non-design failures
-     on the task branch within its write set and reruns them, and routes fixes
-     that change `design.md` to `qstack-design`.
+  2. Main agent runs lint, then the full test command from `design.md` inside
+     the task worktree. Merge only when both pass. Main fixes non-design
+     failures on the task branch within its write set and reruns them, and
+     routes fixes that change `design.md` to `qstack-design`.
   3. Merge that branch into the feature branch using the repository's merge
      conventions in main's clean feature checkout.
-- After all task branches in the batch merge, main runs the test and lint
-  commands from `design.md` and runs or builds the app on the feature branch.
+- After all task branches in the batch merge, main runs lint, then the full
+  test command from `design.md` and runs or builds the app on the feature branch.
   Main fixes non-design failures and reruns those checks; route fixes that
   change `design.md` to `qstack-design`. Once checks pass, main updates
   `README.md` under step 6 of `qstack-build`'s Increment loop if needed, then
