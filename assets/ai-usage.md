@@ -5,10 +5,11 @@ goal is lower cost, better cache hits, and less rework.
 
 ## Cache discipline
 
-- Keep canonical artifacts small, stable, and in fixed paths.
+- Keep canonical artifacts in their fixed paths and edit only changed sections.
 - Edit documents incrementally instead of regenerating them.
 - Preserve heading order and wording that does not need to change.
-- Pass file paths and short excerpts instead of re-pasting whole files.
+- Pass exact file paths or relevant inline excerpts instead of re-pasting
+  whole files.
 - Reuse repository context already in the session; do not re-discover the repo
   for every task.
 - Avoid changing unrelated files in the same edit, which expands diffs and
@@ -38,14 +39,15 @@ Use this order for build and review checks:
 3. Run the full test command from `design.md` at slice or batch completion and
    in review.
 
-Do not ask for exhaustive coverage. Ask for tests that protect the behavior the
-current increment actually implements.
+Test coverage follows the Testing rules in `qstack-build`: design step
+behavior, contract error and boundary cases, and regression tests for fixed
+bugs.
 
 ## Context budgeting
 
-- Keep `SKILL.md` instructions short.
-- Put detailed phase-specific material in the skill or shared resource that is
-  relevant at that moment.
+- Keep phase procedures in `SKILL.md` and shared rules in linked assets rather
+  than duplicating rules across files. Put detailed reference material in a
+  linked reference and load it only on its trigger.
 - Follow the asset-read and skill-invocation triggers in `qstack`'s Shared
   guidance section. Do not re-invoke loaded skills or re-read loaded assets
   unless the file changes on disk.

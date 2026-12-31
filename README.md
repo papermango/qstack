@@ -2,7 +2,7 @@
 
 QStack is a build tool delivered as a plugin of agent skills for side projects,
 experiments, and small tools. It keeps scope, code volume, and maintenance
-manageable with short design documents, scoped implementation, and review.
+manageable with scoped design documents, scoped implementation, and review.
 
 It compresses a normal SDLC into a loop:
 
@@ -18,7 +18,7 @@ fresh explicit design approval before build.
 
 ## Principles
 
-- **Scoped, not bureaucratic.** No user stories. Each idea gets a short vision
+- **Scoped, not bureaucratic.** No user stories. Each idea gets a scoped vision
   that clarifies intent, desire, boundaries, non-goals, and a definition of
   done.
 - **Human-gated design.** The vision must be approved before design starts, and
@@ -26,11 +26,12 @@ fresh explicit design approval before build.
   the approved vision into a technical design that says exactly how the thing
   will be built. Editing an approved `vision.md` or `design.md` requires fresh
   explicit human approval before downstream work resumes.
-- **Small code volume.** Prefer simple abstractions, boring patterns, and the
-  smallest amount of code that makes the idea run. Avoid gold-plating.
-- **Review is automated plus human.** Unit tests and linting are the automated
-  side and should be reasonably comprehensive. The human side is feedback and
-  direction on the running app and PR.
+- **Approved code volume.** Reuse existing repo patterns and implement only
+  approved `design.md` steps, without unrequired abstractions or config
+  options.
+- **Review is automated plus human.** Unit tests and linting cover design step
+  behavior, interface error and boundary cases, and regression tests for fixed
+  bugs. The human side is feedback and direction on the running app and PR.
 - **Make it run during review.** Run the app locally when local prerequisites
   exist (or a CLI smoke command), use an already running preview, or give exact
   commands with the concrete blocker after a failed attempt or missing local
@@ -96,13 +97,13 @@ qstack/
 
 ## Artifacts
 
-QStack keeps process overhead low by using a small set of persistent Markdown
-artifacts organized by feature:
+QStack uses a standard set of persistent Markdown artifacts organized by
+feature:
 
 - `agent-docs/<feature-slug>/vision.md` - scoped idea and boundaries.
 - `agent-docs/<feature-slug>/design.md` - the technical design.
-- `agent-docs/<feature-slug>/build.md` - short maintainer notes written after
-  review approval for every feature.
+- `agent-docs/<feature-slug>/build.md` - maintainer notes written after review
+  approval for every feature.
 - `agent-docs/<feature-slug>/review-notes.md` - review feedback and decisions,
   appended over time, plus a separate `Unapproved ideas` section that grants
   no scope.
@@ -223,13 +224,14 @@ python3 "$VALIDATOR" skills/qstack-design
 python3 "$VALIDATOR" skills/qstack-build
 python3 "$VALIDATOR" skills/qstack-review
 python3 "$VALIDATOR" skills/qstack-deploy
+python3 "$VALIDATOR" skills/qstack-dispatch
 python3 "$VALIDATOR" skills/unslop
 ```
 
 Keep shared principles and Git workflow in `assets/`, per-phase instructions in
 each `skills/*/SKILL.md`, and reusable cross-phase skills such as `unslop` in
-`skills/<name>/`. Add references or scripts only when a specific phase actually
-needs them.
+`skills/<name>/`. Add a reference or script only when a phase skill links to it
+or calls it directly.
 
 ## Release
 

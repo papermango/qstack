@@ -5,8 +5,8 @@ description: Clarify the intent, desire, and boundaries for a feature before any
 
 # QStack Vision
 
-Produce a short, scoped vision document. Do not write user stories, personas,
-or acceptance-test matrices.
+Produce a scoped vision document that answers the outcome questions below.
+Do not write user stories, personas, or acceptance-test matrices.
 
 ## Run in the main agent
 
@@ -22,17 +22,19 @@ answer:
 
 - What is being built and why?
 - Who or what is it for?
-- What solution will meet the intent and desire? Summarize it in a few sentences
-  under `Solution summary`, before `First runnable slice`.
+- What solution will meet the intent and desire? Summarize the approach and how
+  it meets intent and desire in one paragraph under `Solution summary`, before
+  `First runnable slice`.
 - What does the first runnable slice do?
 - What is explicitly out of scope?
 - How do we know it is done?
-- What are the main risks or unknowns?
+- What are the risks and unknowns?
 
 ## Process
 
 1. Ask only the scoping questions needed to remove ambiguity.
-2. Draft the vision in the artifact file, not as a long chat message.
+2. Write the full draft in the artifact file; chat carries a summary and
+   approval questions.
 3. State the boundaries and non-goals clearly enough that later review can use
    them as a decision rule.
 4. Ask the human to confirm the vision before handing off to
@@ -62,4 +64,5 @@ approval.
   design approval before build if `design.md` changes; otherwise route to
   `qstack-build` under existing design approval.
 
-Keep the vision short. A one-page document is usually the right target.
+Target one page for `vision.md`; never omit required answers from Outcomes to
+fit length.

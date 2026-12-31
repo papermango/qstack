@@ -52,7 +52,7 @@ themselves.
 
 ## Dispatch prompt
 
-Keep the prompt small and precise:
+Include only what the worker needs for one bounded task:
 
 ```text
 Run <skill-or-task> in <working-directory>.

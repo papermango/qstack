@@ -38,31 +38,33 @@ After review, route by which approved artifact must change:
 ## Scope, not user stories
 
 Do not invent user stories, personas, epics, or acceptance-test matrices.
-Instead, produce a short vision that records:
+Instead, write `vision.md` to record:
 
 - what is being built and why;
 - who or what it is for;
-- a few sentences describing the solution, before the first runnable slice;
+- one paragraph describing the solution and how it meets intent and desire,
+  before the first runnable slice;
 - the first runnable slice;
 - explicit non-goals and boundaries;
 - a definition of done;
-- the main risks or unknowns.
+- risks and unknowns.
 
+Target one page for `vision.md`; never drop a required answer to fit length.
 The point is a defined and scoped idea, not a requirements document.
 
 ## Feature docs
 
-Create `agent-docs/` in the target repository and put each feature's vision,
-design, conditional build notes, review notes, and other QStack documentation
-in a subfolder named with a stable feature slug. Reuse the same subfolder for
+Create `agent-docs/` in the target repository and put each feature's `vision.md`,
+`design.md`, `review-notes.md`, and `build.md` (written after review approval)
+in one subfolder named with a stable feature slug. Reuse the same subfolder for
 later enhancements and bugfixes to the same feature.
 
 ## Design before build
 
-The design phase should make the next coding pass boring and predictable. A
-good design describes architecture, data, interfaces, files, commands, and
-implementation steps. It does not need to be long; it needs to remove ambiguity
-where ambiguity would cause rework.
+A good design specifies architecture, data, interfaces, files, commands, and
+implementation steps concretely enough to implement without reopening approved
+decisions, and covers every item in `qstack-design` Outcomes without repeating
+`vision.md` prose.
 
 Human design approval covers the current `design.md` text. Any edit to
 `design.md` after approval requires fresh explicit human approval before build
@@ -74,9 +76,9 @@ route to `qstack-design`.
 
 Review has two sides:
 
-1. **Automated.** Unit tests and linting. Tests do not need to be exhaustive,
-   but they should cover the important behavior and edge cases of the current
-   increment.
+1. **Automated.** Unit tests and linting under the Testing rules in
+   `qstack-build` (design step behavior, interface error and boundary cases,
+   and regression tests for fixed bugs).
 2. **Human.** The user provides feedback, steers vision or design, and gives
    explicit review approval for handoff.
 
@@ -113,9 +115,9 @@ Also update any existing native doc comments (Javadoc, docstrings, JSDoc,
 rustdoc, or Go doc comments) on touched symbols whose documented signature,
 contract, or behavior changed.
 
-Focus on what is hard to recover from reading the code: entry points,
-non-obvious decisions, invariants, gotchas, and extension points. Do not
-duplicate the design, `README.md`, or obvious implementation details.
+Cover only the four Build outline categories: entry points, decisions and
+invariants, gotchas and limitations, and extension points. Do not repeat
+`design.md` or `README.md` instructions.
 
 ## Deploy
 
@@ -125,14 +127,15 @@ merge method (`--squash` recommended default per `git-workflow`). After
 verifying the PR is `MERGED` on the remote, fast-forward
 local parent with `git pull --ff-only` and safely clean QStack's local branches
 and worktrees. QStack deploy runs no production deployment commands and never
-pushes directly to parent. Do not generalize CI/CD or release automation the
-project does not need.
+pushes directly to parent. Do not create or modify CI/CD workflows,
+environments, or release config during deploy unless listed in approved
+`design.md` steps.
 
 ## Code volume and maintainability
 
-- Prefer the smallest implementation that satisfies the design.
-- Use boring, obvious patterns before clever ones.
-- Keep each increment easy to delete, replace, or update.
+- Reuse existing repo patterns and dependencies before adding new ones.
+- Keep changes inside steps approved in `design.md`; add no wrapper,
+  abstraction, configuration option, or feature those steps do not require.
 
 ## AI efficiency
 

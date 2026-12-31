@@ -49,11 +49,12 @@ The user invoked this command with: $ARGUMENTS
   before merging the PR. Vague feedback or praise is never approval.
 - Never push directly to the parent branch or bypass PR checks (`--admin`) or
   queue unapproved auto-merge (`--auto`).
-- Use the smallest process that fits the request. A tiny change should not
-  generate heavy artifacts.
+- Produce only QStack's four feature artifacts (`vision.md`, `design.md`,
+  `review-notes.md`, and `build.md` after review approval); edit only affected
+  sections and add no extra report or notes files unless the user asks.
 - Keep `vision.md` and `design.md` aligned through their approval gates. Never
   edit `design.md` to match unapproved code. Update maintenance docs after
-  review acceptance and keep `README.md` current for approved changes.
+  review approval and keep `README.md` current for approved changes.
 - Apply the `unslop` skill to all QStack docs and inline code comments.
 - Follow `assets/model-selection.md` for every dispatched subagent model.
 

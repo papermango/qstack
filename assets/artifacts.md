@@ -1,7 +1,8 @@
 # QStack Artifacts
 
-Keep process overhead low with a small set of persistent Markdown files.
-Prefer updating these files over pasting large drafts into chat.
+Use the standard QStack Markdown files for each feature. Write drafts in those
+files rather than pasting drafts into chat; chat carries summaries and approval
+questions.
 
 Follow [unslop](../skills/unslop/SKILL.md) when writing QStack documents or
 inline code comments.
@@ -37,7 +38,7 @@ agent-docs/<feature-slug>/review-notes.md
 | --- | --- | --- |
 | `agent-docs/<feature-slug>/vision.md` | Scoped idea, non-goals, and definition of done. | vision |
 | `agent-docs/<feature-slug>/design.md` | Technical design: what will be built and how. | design |
-| `agent-docs/<feature-slug>/build.md` | Short maintainer notes written after review approval for every feature. | review |
+| `agent-docs/<feature-slug>/build.md` | Maintainer notes written after review approval for every feature. | review |
 | `agent-docs/<feature-slug>/review-notes.md` | Human feedback and decisions, plus a separate Unapproved ideas section. | build/review |
 | `README.md` | How to install, run, test, and deploy the project. | build/review/deploy |
 
@@ -49,8 +50,8 @@ of one feature.
 
 ## Update rules
 
-- Treat the canonical files as small and stable. Edit only the parts that
-  changed rather than rewriting whole files.
+- Treat the canonical files as stable. Edit only the parts that changed rather
+  than rewriting whole files.
 - Keep headings stable where possible. Stable text is friendlier to prompt
   caches than regenerated documents.
 - Append human feedback and decisions in the main review notes section instead
@@ -73,21 +74,17 @@ that goes into PR close, write or update
 Apply [unslop](../skills/unslop/SKILL.md) to this documentation and to any
 updated code comments.
 
-1. Write `build.md` with the Build outline below. Keep it focused on what a
-   maintainer cannot quickly infer from the code:
-   - the main entry points and how the modules fit together;
-   - non-obvious decisions, constraints, and invariants;
-   - gotchas and known limitations;
-   - where to extend or change common behavior.
+1. Write `build.md` with the Build outline below. Cover its four sections
+   (entry points, decisions and invariants, gotchas and limitations, and
+   extension points) and how the modules fit together.
 2. Also update an existing native doc comment (Javadoc, docstring, JSDoc,
    rustdoc, or Go doc comment) on a touched symbol whenever the approved
    change alters the signature, contract, or behavior that comment documents.
    Match the file's existing comment style. Do not write new comment
    scaffolding as a substitute for `build.md`.
 
-Do not duplicate `design.md`, repeat `README.md` run instructions, or document
-obvious code. Run post-doc checks as specified in Maintenance docs in
-`qstack-review`.
+Do not repeat `design.md` or `README.md` run instructions. Run post-doc checks
+as specified in Maintenance docs in `qstack-review`.
 
 ## Vision outline
 
@@ -100,8 +97,8 @@ obvious code. Run post-doc checks as specified in Maintenance docs in
 
 ## Solution summary
 
-Describe the proposed solution in a few sentences and explain how it meets
-the intent and desire.
+Describe the proposed solution in one paragraph and explain how it meets the
+intent and desire.
 
 ## First runnable slice
 
@@ -154,7 +151,7 @@ Use this outline for every `build.md`:
 ## Extension points
 ```
 
-These outlines are starting points, not mandatory section lists. Keep each
-document only as long as it is useful.
+These outlines are starting points, not mandatory section lists. Cover each
+phase's required items from its skill instructions without filler.
 
-Keep `build.md` short. A concise page is usually enough.
+For `build.md`, cover the four outline sections and nothing outside them.

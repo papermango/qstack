@@ -6,8 +6,8 @@ description: Implement an explicitly approved QStack design in tested build slic
 # QStack Build
 
 Implement the feature's explicitly approved
-`agent-docs/<feature-slug>/design.md` in small increments. Do not re-plan the
-project in chat; keep the design as the source of truth.
+`agent-docs/<feature-slug>/design.md` in its ordered build steps. Do not re-plan
+the project in chat; keep the design as the source of truth.
 
 Before building, confirm that the target is inside an existing Git repository
 with `git rev-parse --show-toplevel`. If it is not, stop and tell the user that
@@ -89,8 +89,8 @@ feature branch if shared docs need updates.
 
 - Apply [unslop](../unslop/SKILL.md) to inline comments and any documentation
   updated during build.
-- Keep inline comments focused on non-obvious intent, constraints, and
-  invariants instead of restating the code.
+- Inline comments explain why code exists: external constraints, invariants,
+  workarounds, and non-local side effects. Do not narrate what each line does.
 
 ## Increment loop
 
@@ -98,9 +98,10 @@ Main runs this loop only for slices built inline under Orchestration. Delegated
 slices are implemented and checked in worker worktrees and verified on the
 feature branch under `git-workflow`. For each inline implementation step:
 
-1. Choose the smallest coherent slice from the design.
-2. Implement it with the fewest files and abstractions needed.
-3. Add focused unit tests for the behavior in that slice.
+1. Take the next uncompleted implementation step from `design.md`.
+2. Implement it by editing only files in that step's scope and reusing existing
+   abstractions before adding new ones.
+3. Add tests under the Testing rules below for that step.
 4. Run focused tests for the slice, then lint, then the full test command from
    `design.md`.
 5. Run or build the app to confirm the slice still works.
@@ -109,10 +110,15 @@ feature branch under `git-workflow`. For each inline implementation step:
 
 ## Testing
 
-- Tests should be reasonably comprehensive for the current increment, not
-  exhaustive.
-- Cover the happy path and the important edge cases.
-- Do not add test scaffolding that is larger than the code it protects.
+These rules apply to worker slices, inline slices, and review verification:
+
+- Cover the behavior specified by the current `design.md` step.
+- Cover each validation error, failure return or exception, and boundary case
+  defined by that step's interface or input contract.
+- For every bug fixed in build or review, add a regression test that fails
+  without the fix and passes with it.
+- Use the repo's existing test runner, fixtures, and helpers; do not build
+  custom test infrastructure.
 
 ## AI efficiency
 

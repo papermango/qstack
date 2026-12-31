@@ -49,10 +49,10 @@ do not invoke or read a loaded skill again unless its file changes on disk:
 vision -> design -> build -> review -> deploy
 ```
 
-- `qstack-vision`: clarify intent, desire, a short solution summary, boundaries,
-  and non-goals.
+- `qstack-vision`: clarify intent, desire, a solution summary paragraph,
+  boundaries, and non-goals.
 - `qstack-design`: write the technical design document.
-- `qstack-build`: implement the design in small, tested increments.
+- `qstack-build`: implement approved design steps in tested build slices.
 - `qstack-review`: open or update PR into parent branch, run automated checks,
   make it run, and get explicit human review approval; then write maintenance
   docs and push the final PR commit.
@@ -183,5 +183,7 @@ resume at the first unsatisfied stage in this order:
   (write `build.md` for every feature and update affected existing native doc
   comments), pass post-doc lint and full tests, and push before PR close.
 - Apply [unslop](../unslop/SKILL.md) to all QStack docs and inline comments.
-- Do not add process the current project does not need.
-- Prefer small diffs and simple code over completeness for its own sake.
+- Do not add phases, approval gates, or artifact types beyond those defined by
+  QStack skills unless the user asks.
+- Reuse existing repo patterns and stay within approved `design.md` steps. Add
+  no wrapper, abstraction, or config option those steps do not require.

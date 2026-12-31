@@ -37,8 +37,9 @@ feature pass.
 1. Run the focused tests for the changes under review.
 2. Run lint.
 3. Run the full test command from `design.md`.
-4. Check that coverage is reasonably comprehensive for the behavior built so
-   far in this pass.
+4. Check tests against the Testing rules in `qstack-build` (step behavior,
+   interface error and boundary cases, and regression tests for bugs fixed in
+   this pass).
 
 Fix failures in the main agent only when the fix does not change `design.md`.
 The approved architecture, data model, public interfaces, routes, commands,
@@ -75,8 +76,8 @@ or notes updates so the remote PR matches the tested code.
      concrete local prerequisite is missing (name the missing secret or env
      var, external service or database, runtime or SDK, or headless GUI block).
      State that blocker next to the commands.
-2. Give the human the PR URL and summarize what changed, what is still rough,
-   and what decision they can make next.
+2. Give the human the PR URL and summarize what changed, known limitations or
+   remaining work, and what decision they can make next.
 3. Ask for feedback or explicit review approval for handoff. Append dated
    human feedback and decisions to the main human decisions section of
    `review-notes.md` (and include them in the next feature commit and push).
@@ -100,9 +101,9 @@ notes, and inline comments.
 
 1. Write or update `agent-docs/<feature-slug>/build.md` next to `design.md`
    using the Build outline in [artifacts](../../assets/artifacts.md) for every
-   feature. Keep it focused on what a maintainer cannot quickly infer from the
-   code: entry points, non-obvious decisions and invariants, gotchas, and
-   extension points. Do not duplicate `design.md`, `README.md`, or obvious code.
+   feature. Cover only its four sections (entry points, decisions and
+   invariants, gotchas and limitations, extension points). Do not repeat
+   `design.md` or `README.md` instructions.
 2. Also update an existing native doc comment (Javadoc, docstring, JSDoc,
    rustdoc, or Go doc comment) on a touched symbol when the approved change
    alters the signature, contract, or behavior that comment documents. Match
@@ -154,5 +155,5 @@ the PR number, PR URL, and final pushed HEAD commit SHA.
   describing it.
 - Keep review notes actionable and dated. Keep unapproved ideas in their
   separate section, never mixed with human decisions.
-- Keep maintenance docs short and consistent with the codebase's existing
-  documentation style.
+- Keep maintenance docs to the four Build outline sections and consistent with
+  the repo's existing doc comment style.

@@ -101,5 +101,5 @@ Deploy is main-agent work. Do not dispatch a subagent. Use `gh` CLI and follow
 
 - Never push directly to the parent branch. Remote parent updates happen only
   by merging the PR on GitHub.
-- Do not create CI/CD, environments, or release automation the project does
-  not need.
+- Do not create or modify CI/CD workflows, environments, or release config
+  during deploy unless listed in approved `design.md` steps.

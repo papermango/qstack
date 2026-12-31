@@ -79,7 +79,8 @@ fresh explicit design approval before build.
 Use the outline in [artifacts](../../assets/artifacts.md). The design should
 specify:
 
-- the implementation strategy and, when needed, a recommended tech stack;
+- the implementation strategy and tech stack (state to keep the repo's existing
+  stack when unchanged);
 - the architecture and component boundaries;
 - the data model or persisted state;
 - public interfaces, routes, or commands;
@@ -88,8 +89,9 @@ specify:
 - implementation steps in the order they should be built.
 
 Read [references/stack-and-strategy.md](references/stack-and-strategy.md) when
-choosing the strategy or stack. Follow its KISS guidance: prefer well-known
-packages from package managers over rolling your own implementation.
+choosing the strategy or stack. Follow its keep-it-simple guidance: prefer
+well-known packages from package managers over rolling your own
+implementation.
 
 ## Process
 
@@ -140,5 +142,5 @@ the human explicitly approves the edited file.
   build steps still need work; otherwise return to `qstack-review` to continue
   human direction.
 
-Keep the design as short as it can be while still answering the build-phase
-questions.
+Cover each item in Outcomes above without repeating `vision.md` prose or pasting
+full source files.

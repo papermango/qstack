@@ -1,11 +1,11 @@
 # Implementation Strategy and Tech Stack
 
-Use this guidance when `qstack-design` needs to recommend an implementation
-strategy and, if needed, a tech stack.
+Use this guidance when `qstack-design` writes or updates implementation
+strategy and tech stack sections.
 
 ## Guiding principle
 
-KISS. If the project allows it, prefer well-known packages from well-known
+Keep it simple. If the project allows it, prefer well-known packages from well-known
 package managers (`pip`, `cargo`, `npm`, `pnpm`, `yarn`, `go get`, etc.) over
 rolling your own version of the same thing.
 
@@ -101,6 +101,6 @@ Do not:
 In the feature's `design.md`, the design should state:
 
 - the recommended implementation strategy;
-- the recommended stack and why it fits this project;
+- the recommended stack and why it matches `vision.md`;
 - the specific package-manager command and key dependencies;
-- any place where the KISS rule is intentionally not followed and why.
+- any deviation from these keep-it-simple rules and why.
