@@ -1,64 +1,75 @@
 # QStack Model Selection
 
-Use this resource when deciding which model to run for a main agent or a
-subagent. Keep only the sections for the provider available in the current
-environment.
+Use this resource to resolve exact model IDs for spawned subagents, and to
+choose a main model only when the user explicitly asks to choose one. Read and
+apply only the provider section available in the current environment.
 
 ## How to use
 
-- Pick the provider that is available in the current session.
-- Route work by role, not just by phase:
-  - **Main agent:** vision, architectural design, review verification, and
-    user-facing tradeoffs.
-  - **Build subagent:** mechanical implementation, focused tests, lint fixes,
-    file discovery, boilerplate, and simple refactors.
-- Prefer smaller or faster models for build subagents.
-- A blank selection means "inherit the current model." Fill in an explicit
-  model only when the default is not the right choice.
+- Phase skills decide whether a subagent runs. Use this file alone to map a
+  spawned role to exact model IDs. Do not select models by task adjectives,
+  guessed difficulty, or "fit".
+- A blank selection means inherit the current session model. Never replace a
+  blank selection with a default model or version upgrade.
+- An explicit model named by the user overrides role defaults and schedules
+  once matched to an exact ID in the verified live model list. If the user's
+  name is missing or matches multiple IDs in the live list, ask the user.
+- Otherwise use the provider's phase-specific subagent override for
+  `qstack-design` subagent or Build subagent section for build subagents.
 
 ## Availability and version upgrades
 
-- Check the current environment's live model list before dispatching. The IDs
-  below are configured preferences, not a complete or permanent availability
-  list. Use exact IDs returned by the environment; never invent an ID.
-- Try the configured model first, then its listed fallbacks in order. Apply
-  the role, provider, task, and time-window conditions before choosing a
-  fallback.
-- If none of the eligible listed models is available, look for newer versions
-  in the same provider and model family. Prefer the newest available version
-  of the first eligible family in the configured order. Preserve the variant
-  or tier, such as Luna, Sol, Astra, Terra, Pro, or Flash.
+- Check the environment's live model list once when model resolution first
+  needs it in this session and reuse those verified IDs across batches.
+  Re-check the live list only when a dispatch fails model availability or the
+  user asks to refresh. Configured IDs are preferences, not permanent
+  availability. Use exact IDs returned by the environment; never invent IDs.
+- For a configured role default, try that default first, then its listed
+  availability fallbacks in order. Apply only exact time-window conditions
+  (such as stated UTC hours) when listed for a role.
+- If the user explicitly named a model that is unavailable in the verified
+  live list, do not substitute a fallback silently. Explain and ask whether
+  to use an available fallback or another model.
+- If none of the eligible configured defaults or availability fallbacks is
+  available, look for newer versions in the same provider and model family.
+  Prefer the newest available version of the first eligible family in the
+  configured order. Preserve the variant or tier, such as Luna, Sol, Astra,
+  Terra, Pro, or Flash.
 - A version upgrade can cross a major version. For example, if a configured
   GPT-5.6 Luna and its eligible fallbacks are missing, use GPT-6 Luna or the
   newest available Luna successor confirmed by the live model list.
-- Explain any fallback or version upgrade, including the requested model,
-  selected model, and reason. Do not rewrite these preferences automatically.
+- Explain any fallback or version upgrade, including requested model,
+  selected model, and reason. Do not rewrite this preference file
+  automatically.
 - If availability cannot be checked, a successor is ambiguous, or no eligible
   model or newer version exists, stop and explain what is missing. Ask the
   user to choose how to proceed rather than silently choosing another family.
-- A blank selection still means inherit the session model. Do not replace it
-  with a newer version.
+- A blank selection still means inherit the session model. Never version
+  upgrade a blank selection.
 
 ## ChatGPT provider
 
 ### Main agent
 
 - **Model:**
-- **Notes:** Inherit the current session model. When explicitly choosing a
-  model, prefer `gpt-6.2-sol`; use `gpt-6.3-astra` only for especially difficult
-  architecture or cross-cutting decisions.
+- **Notes:** Blank means inherit the current session model throughout QStack.
+  Never self-escalate the main model or spawn a subagent to act as main model.
+  Only when the user explicitly asks to choose a main model, prefer
+  `gpt-6.2-sol` from the live list unless the user names a different model.
+  Use `gpt-6.3-astra` only when the user explicitly names it.
 
 ### Phase-specific subagent overrides
 
 - `qstack-design` subagent: use `gpt-6.2-sol` whenever a `qstack-design`
   subagent is dispatched, unless the user explicitly requests a different
-  model.
+  model from the live list.
 
 ### Build subagent
 
-- **Model:** `gpt-6-luna` (default), `gpt-6.1-terra` (fallback)
-- **Notes:** Lean `gpt-6-luna`. Use `gpt-6.1-terra` when the build task is
-  longer or needs a bit more capability.
+- **Model:** `gpt-6-luna` (default), `gpt-6.1-terra` (availability fallback)
+- **Notes:** Use `gpt-6-luna` for every build subagent unless the user
+  explicitly names another model in the live list. Use `gpt-6.1-terra` only
+  when `gpt-6-luna` is unavailable under the Availability policy.
 
 ## OpenCode Go provider
 
@@ -109,23 +120,28 @@ opencode-go/subq-savant-1.5
 ### Main agent
 
 - **Model:**
-  - `opencode-go/minimax-m4`
-  - `opencode-go/glm-5.3`
-  - `opencode-go/gpt-6-luna`
-- **Notes:** The main session the user started is the main agent, so they pick
-  most of the time. The three IDs are ranked from top choice to fallback. If
-  you get to pick, use the highest-ranked option that fits the use case.
+- **Notes:** Blank means inherit the current session model throughout QStack.
+  Never replace a blank main model with the candidates below automatically.
+  Only when the user explicitly asks to choose a main model, try these ranked
+  candidates in order from the live list and use the first available one
+  unless the user named a specific model: `opencode-go/minimax-m4` first,
+  `opencode-go/glm-5.3` second, `opencode-go/gpt-6-luna` third.
 
 ### Phase-specific subagent overrides
 
 - `qstack-design` subagent: use `opencode-go/gpt-6-luna` whenever a
-  `qstack-design` subagent is dispatched, unless the user explicitly requests a
-  different model.
+  `qstack-design` subagent is dispatched, unless the user explicitly requests
+  a different model from the live list.
 
 ### Build subagent
 
 - **Model:**
   - Default: `opencode-go/muse-ember-1.1`
   - Off-peak: `opencode-go/deepseek-v4.1-flash`
-- **Notes:** Prefer the cheapest model that fits the task. DeepSeek off-peak
-  hours are 0100-0400 and 0600-1000 UTC on weekdays.
+- **Notes:** Unless the user explicitly names another model in the live list,
+  select by current UTC clock only: use Off-peak model during 0100-0400 UTC
+  and 0600-1000 UTC Monday through Friday by UTC date (start inclusive, end
+  exclusive), and Default model at all other times. Never choose between them
+  by task content, size, or fit. If the clock-selected model is unavailable
+  in the live list, try the other listed build model before family successor
+  upgrades.

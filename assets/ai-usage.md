@@ -16,28 +16,10 @@ goal is lower cost, better cache hits, and less rework.
 
 ## Model and subagent routing
 
-Main model:
-
-- vision and scope decisions;
-- architectural design;
-- review verification;
-- user-facing direction and tradeoffs.
-
-Tasks suited to a smaller model when a phase policy delegates them:
-
-- boilerplate and repetitive edits;
-- focused unit tests;
-- lint fixes;
-- file discovery;
-- simple refactors;
-- README and command updates.
-
-Phase skills decide whether delegation happens at all. Follow `qstack-build`'s
-Orchestration policy for build subagents.
-
-For provider-specific model choices, read
-[model-selection.md](model-selection.md). If a selection is blank, inherit the
-current model rather than guessing.
+Phase skills decide whether a subagent runs and what task it gets. Resolve
+exact model IDs only through [model-selection.md](model-selection.md); do not
+choose models here by task type or adjectives. If a selection is blank, inherit
+current session model rather than guessing.
 
 When delegating in parallel:
 

@@ -115,8 +115,9 @@ feature branch under `git-workflow`. For each inline implementation step:
 
 ## AI efficiency
 
-- Follow [ai-usage](../../assets/ai-usage.md) for model choice and context
-  reuse. Build subagent dispatch follows Orchestration only.
+- Follow [ai-usage](../../assets/ai-usage.md) for context reuse and parallel
+  hygiene. Build subagent model IDs come only from `model-selection` through
+  `qstack-dispatch`. Build subagent dispatch follows Orchestration only.
 - Give each delegated task exact input and write paths and a clear expected
   report.
 

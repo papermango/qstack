@@ -18,14 +18,13 @@ themselves.
 ## Before dispatching
 
 1. Read [model-selection](../../assets/model-selection.md) and choose the role
-   and provider.
-2. Apply that resource's availability and version-upgrade policy. Resolve the
-   model once per dispatch batch and pass that exact ID to every worker in the
-   batch. Reuse a live-model check and resolved ID already verified in this
-   session unless dispatch fails model availability; otherwise check the live
-   model list once for the batch. Try eligible configured fallbacks first, then
-   resolve the newest available successor when needed. Explain any substitution
-   and use the exact ID returned by the environment. Never invent an ID.
+   and provider from the phase policy.
+2. Resolve exact model IDs through model-selection's Availability policy and
+   its session live-model check rule. Resolve once per batch and pass that ID
+   to workers in the batch. If one worker's dispatch fails model availability,
+   re-resolve only for that worker under the same policy. Explain any
+   substitution and use the exact ID returned by the environment. Never invent
+   an ID.
 3. Give the subagent a bounded task:
    - the exact skill or prompt to run;
    - the working directory;
@@ -42,10 +41,11 @@ themselves.
 5. If the environment's subagent tool accepts a model parameter, pass the
    resolved exact model ID. For a blank selection, omit the override so the
    subagent inherits the session model.
-6. If the tool cannot select a model, use it only when its inherited model
-   satisfies the resolved selection or the selection is blank. A model name
-   in the prompt does not enforce model selection. Otherwise, stop, explain
-   the limitation, and ask the user how to proceed.
+6. If the tool cannot select a model, use it without asking only when the
+   selection is blank or the inherited session model ID exactly equals the
+   resolved exact model ID. Otherwise, stop, explain the model mismatch, and
+   ask the user whether to continue on the inherited model or handle the task
+   another way. A model name in the prompt does not enforce model selection.
 7. If subagents are unavailable, stop and explain the limitation. Ask for
    explicit confirmation before continuing inline with the session model.
    Do not start the delegated work until the user confirms.
@@ -95,7 +95,8 @@ for subagent dispatch defaults:
 
 - Do not dispatch work and then redo it in the main thread.
 - Do not omit the output path.
-- Resolve model IDs using `assets/model-selection.md` and the live model list.
+- Resolve model IDs using `assets/model-selection.md` and the session's
+  verified live-model check (re-check on availability failure or user request).
 - Do not bypass unavailable subagents by running inline without the user's
   explicit confirmation. Preserve the task scope and existing approval gates
   if the user approves inline work.
