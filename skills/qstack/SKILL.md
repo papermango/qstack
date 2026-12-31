@@ -29,9 +29,11 @@ vision -> design -> build -> review -> deploy
   and non-goals.
 - `qstack-design`: write the technical design document.
 - `qstack-build`: implement the design in small, tested increments.
-- `qstack-review`: run automated checks, make it run, and ask the human for
-  direction; once satisfied, document the finished build for maintainers.
-- `qstack-deploy`: merge or hand off the project.
+- `qstack-review`: open or update PR into parent branch, run automated checks,
+  make it run, and get explicit human review approval; then write maintenance
+  docs and push the final PR commit.
+- `qstack-deploy`: close (merge) the approved PR into parent branch after
+  explicit close approval, then sync local parent and clean up safely.
 
 ## Feature docs
 
@@ -78,6 +80,11 @@ clear.
   build until the human gives fresh explicit approval of `design.md`. Routing
   to `qstack-design` without editing `design.md` keeps existing design
   approval valid.
+- Review approval gate: passing review for handoff requires explicit human
+  approval of the reviewed build. Treat vague praise or ambiguous replies as
+  not approved. Code or test edits after review approval invalidate it and
+  require fresh checks and fresh review approval. Review approval alone never
+  merges the PR; only `qstack-deploy`'s explicit close approval merges it.
 
 ## Routing
 
@@ -97,9 +104,10 @@ For mixed feedback, apply the highest matching branch first:
 3. **Neither document changes.** Code or tests must change to match approved
    documents, or approved build steps remain. Route directly to `qstack-build`
    under existing design approval.
-
-- satisfied with the result -> generate short maintenance docs, then
-  `qstack-deploy`.
+4. **Explicit review approval for handoff.** Human explicitly approves the
+   reviewed build. Update maintenance docs and review notes, pass post-doc
+   test and lint, and push the final feature commit, then route to
+   `qstack-deploy` with the PR number, URL, and approved HEAD commit SHA.
 
 Start with `qstack-vision` for a new idea. Invoke individual phase skills when
 only that phase needs attention.
@@ -107,17 +115,20 @@ only that phase needs attention.
 ## Working rules
 
 - Follow [git-workflow](../../assets/git-workflow.md). QStack requires an
-  existing Git repository and stops before creating feature artifacts if the
-  target is not one. Never run `git init`. Establish or reuse the feature branch
-  before creating feature artifacts, and keep branch and worktree cleanup
-  scoped to resources QStack created.
+  existing Git repository with a PR-capable GitHub remote and an installed,
+  authenticated `gh` CLI; run its preflight checks before feature artifacts.
+  Never run `git init`, force-push, or push directly to the parent branch.
+  Establish or reuse the feature branch from its parent branch before feature
+  artifacts, push feature commits at sync points, and keep cleanup scoped to
+  QStack-created resources.
 - Keep artifacts in the paths defined by
   [artifacts](../../assets/artifacts.md).
-- Respect the vision and design gates and get explicit human approval before
-  leaving review for deploy.
-- After build and review, document the finished implementation using the
-  codebase's native documentation system when available, or `build.md` when
-  none applies.
+- Respect vision, design, and review approval gates. Review approval never
+  merges the PR. Only `qstack-deploy`'s explicit close approval merges the
+  approved PR head via `gh pr merge`, after PR checks pass.
+- Write or update maintenance documentation after explicit review approval,
+  pass post-doc test and lint, and push before PR close, using the codebase's
+  native documentation system when available, or `build.md` when none applies.
 - Apply [unslop](../unslop/SKILL.md) to all QStack docs and inline comments.
 - Do not add process the current project does not need.
 - Prefer small diffs and simple code over completeness for its own sake.

@@ -26,24 +26,33 @@ The user invoked this command with: $ARGUMENTS
 6. Wait for the human's explicit approval of the design. Do not dispatch or
    perform any build work until they approve it.
 7. Run `qstack-build` using its build orchestration policy.
-8. Run `qstack-review`, including automated checks, a runnable app or exact run
-   commands, and human direction.
-9. Once review is satisfied, generate short maintenance documentation for
-   future agents and maintainers. Use the codebase's native documentation
-   system when one applies, otherwise write
-   `agent-docs/<feature-slug>/build.md` next to `design.md`. Apply the
-   `unslop` skill to every generated document and inline comment.
-10. Run `qstack-deploy` in the main agent when review is satisfied.
+8. Run `qstack-review` to open or update the PR into the parent branch, run
+   automated checks, make the app runnable, and get explicit human review
+   approval for handoff.
+9. Only after review approval, finish maintenance docs and review notes in
+   `qstack-review`, pass test and lint after those updates, and commit and push
+   the final PR head. Use the codebase's native documentation system when one
+   applies, otherwise write `agent-docs/<feature-slug>/build.md` next to
+   `design.md`. Apply `unslop` to generated docs and inline comments.
+10. Run `qstack-deploy` in the main agent with the PR number and approved head
+    SHA. It verifies PR checks and `MERGEABLE` state, gets explicit human close
+    approval, merges the exact approved head with `gh pr merge` and
+    `--match-head-commit` (`--squash` default per `git-workflow`), verifies
+    `MERGED`, and safely syncs local parent and cleans local and remote
+    feature branches.
 
 ## Guardrails
 
-- Do not skip the human vision gate before design or the human design gate
-  before build. Do not skip the human feedback gate before leaving review for
-  deploy.
+- Do not skip the vision gate before design, the design gate before build,
+  review approval before docs and final push, or the explicit close approval
+  before merging the PR. Vague feedback or praise is never approval.
+- Never push directly to the parent branch or bypass PR checks (`--admin`) or
+  queue unapproved auto-merge (`--auto`).
 - Use the smallest process that fits the request. A tiny change should not
   generate heavy artifacts.
-- Keep the feature's `vision.md`, `design.md`, maintenance docs, and the
-  repository `README.md` current as the loop progresses.
+- Keep `vision.md` and `design.md` aligned through their approval gates. Never
+  edit `design.md` to match unapproved code. Update maintenance docs after
+  review acceptance and keep `README.md` current for approved changes.
 - Apply the `unslop` skill to all QStack docs and inline code comments.
 - Follow `assets/model-selection.md` for every dispatched subagent model.
 

@@ -34,24 +34,25 @@ fresh explicit design approval before build.
 - **Make it run during review.** Run the app locally, use an existing preview,
   or hand the human exact commands to run it locally. Publishing a preview or
   deploying to production requires explicit human approval.
-- **Maintainer docs.** Once build and review finish, add short docs using the
-  codebase's native conventions, such as Javadoc, or `build.md` next to
-  `design.md` when none applies.
+- **Maintainer docs.** After explicit human review approval, add short docs
+  using the codebase's native conventions, such as Javadoc, or `build.md` next
+  to `design.md` when none applies, and push them to the PR branch.
 - **Plain writing.** Apply the `unslop` skill to all QStack docs and inline
   comments.
-- **Deploy stays light.** Deployment varies too much per project, so this phase
-  is deliberately small. Usually it is a merge into a feature or main branch.
-- **Use AI efficiently.** Maximize cache hits, keep canonical artifacts small
-  and stable, and run build slices in build subagents on configured build
-  models by default.
+- **Deploy closes the PR.** After explicit close approval, QStack merges the PR
+  into its parent branch on GitHub (`--squash` default for one clean commit
+  per feature) and syncs and cleans local branches safely.
 
 See [assets/principles.md](assets/principles.md) for the full operating
 principles.
 
-QStack requires an existing Git repository and never runs `git init`. It uses
-short-lived feature branches and gives each build subagent task its own
-worktree and task branch, then safely removes its own merged branches and
-worktrees. See [assets/git-workflow.md](assets/git-workflow.md) for the policy.
+QStack requires an existing Git repository with a PR-capable GitHub remote and
+an installed, authenticated `gh` CLI. It never runs `git init`. It works on a
+feature branch cut from the parent branch, pushes the feature branch to its
+remote at defined sync points, and opens a PR into the parent branch for review.
+Each build subagent task gets its own worktree and task branch. After PR merge,
+QStack fast-forwards local parent and safely cleans its merged resources. See
+[assets/git-workflow.md](assets/git-workflow.md) for the policy.
 
 ## Layout
 
@@ -88,8 +89,8 @@ qstack/
 | `qstack-vision` | Clarify intent, desire, and scope boundaries in the main agent. |
 | `qstack-design` | Turn an explicitly approved vision into a technical design document inline or via subagents. |
 | `qstack-build` | Implement approved designs through build subagents by default, coordinated by main. |
-| `qstack-review` | Run automated checks, get the app running, collect human direction, and add short maintenance docs. |
-| `qstack-deploy` | Merge or hand off the finished project in the main agent. |
+| `qstack-review` | Open or update PR, run checks, get app running, get review approval, and push final docs. |
+| `qstack-deploy` | Get close approval, merge PR into parent branch, and sync local parent safely. |
 | `unslop` | Remove AI writing patterns from all QStack docs and inline comments. |
 
 ## Artifacts
@@ -109,11 +110,11 @@ artifacts organized by feature:
 Each feature gets its own `agent-docs` subfolder in the repository QStack works
 in. Later enhancements and bugfixes to that feature use the same subfolder.
 
-Once build and review are complete, QStack documents the finished
-implementation for future agents and maintainers. It updates the codebase's
-native documentation when one applies, or writes `build.md` next to
-`design.md` when none applies. The `unslop` skill applies to every generated
-document and inline comment.
+After the human gives explicit review approval for handoff, QStack documents
+the approved implementation for future agents and maintainers. It updates the
+codebase's native documentation when one applies, or writes `build.md` next to
+`design.md` when none applies, then pushes them before PR close. The `unslop`
+skill applies to every generated document and inline comment.
 
 The exact templates and update rules are in
 [assets/artifacts.md](assets/artifacts.md).
@@ -228,11 +229,14 @@ needs them.
 
 ## Release
 
-QStack v1.0 provides a scoped build workflow with human vision and design
-approvals, provider-aware model routing, automated checks, human feedback, and
-maintenance docs.
-Deployment stays limited to project-specific handoff guidance. Repository
-automation, CI setup, and full lifecycle orchestration are outside its scope.
+QStack provides a scoped build workflow with human vision and design
+approvals, provider-aware model routing, automated checks, human feedback,
+maintenance docs, and pull request review and close-out.
+
+QStack syncs the feature branch with its remote and merges feature PRs into
+their parent branch only after explicit human close approval. Creating CI
+pipelines, managing repository environments, and production deploy commands
+are outside its scope.
 
 See [CHANGELOG.md](CHANGELOG.md) for the v1.0 release notes.
 

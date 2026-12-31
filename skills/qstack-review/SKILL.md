@@ -1,6 +1,6 @@
 ---
 name: qstack-review
-description: Run automated checks, get the app running, and collect human direction, then write short maintenance documentation. Use after all QStack build steps complete or when the user explicitly asks to review progress, run checks, or try the app.
+description: Open or update the feature PR, run automated checks, get the app running, and get explicit human review approval plus maintenance docs and a final push. Use after all QStack build steps complete or when the user explicitly asks to review progress, run checks, or try the app.
 ---
 
 # QStack Review
@@ -11,10 +11,23 @@ is not formal QA unless the project genuinely needs formal QA.
 
 ## Run in the main agent
 
-Review runs in the main agent. The main agent runs automated checks, gets the
-app running for the human, talks to the human, updates `review-notes.md`, and
-writes maintenance docs. Do not dispatch subagents from review, and do not ask
-build subagents to review their own work or each other's work.
+Review runs in the main agent. Main runs checks, syncs the feature branch and
+PR through [git-workflow](../../assets/git-workflow.md), gets the app running,
+talks to the human, updates `review-notes.md`, and writes maintenance docs. Do
+not dispatch subagents from review, and do not ask build subagents to review
+their own work or each other's work.
+
+## Pull request and app visibility
+
+When entering review:
+
+1. Commit and push current approved feature changes to the remote feature
+   branch under `git-workflow` sync rules.
+2. Open or find the PR into the recorded parent branch using the Pull request
+   helper in `git-workflow`. Never merge into the parent branch locally.
+
+Keep the PR URL available to the human throughout review. Pushes to the
+feature branch update that same PR.
 
 ## Automated side
 
@@ -39,24 +52,37 @@ a fix requires editing `design.md`, stop that implementation work and route to
 building it. If feedback changes `vision.md`, route to `qstack-vision` first
 and complete the vision and design approval gates in `qstack` before building.
 
+Before presenting results to the human, commit and push any local check fixes
+or notes updates so the remote PR matches the tested code.
+
 ## Human side
 
 1. Run the app locally when possible, or use an existing preview the human
    can access. Otherwise, hand the human exact commands to run it locally.
-   Get explicit human approval before publishing a preview or deploying to
-   production. Review satisfaction alone does not authorize either action.
-2. Summarize what changed, what is still rough, and what decision the human can
-   make next.
-3. Ask for direction, not for a formal QA pass.
-4. Append feedback and decisions to the feature's
-   `agent-docs/<feature-slug>/review-notes.md`.
+   Publishing a preview requires explicit human approval. QStack deploy only
+   closes the PR; it does not run production deployment commands.
+2. Give the human the PR URL and summarize what changed, what is still rough,
+   and what decision they can make next.
+3. Ask for feedback or explicit review approval for handoff. Append dated
+   human feedback and decisions to the main human decisions section of
+   `review-notes.md` (and include them in the next feature commit and push).
+
+## Review approval gate
+
+Passing review for handoff requires an explicit human approval of the reviewed
+build. Vague praise, `"looks good"`, or ambiguous feedback is not approval;
+treat it as feedback to clarify.
+
+Source or test edits after review approval invalidate that approval and
+require fresh automated checks and a fresh explicit human approval. Follow
+Maintenance docs below for the doc updates that happen right after approval.
 
 ## Maintenance docs
 
-Once build and review are complete, document the finished implementation for
-future agents and the people maintaining the code before routing to deploy.
-Apply [unslop](../unslop/SKILL.md) to maintenance docs, review notes, and inline
-comments.
+After explicit review approval, update maintenance documentation on the
+feature branch for the approved implementation before routing to
+`qstack-deploy`. Apply [unslop](../unslop/SKILL.md) to maintenance docs, review
+notes, and inline comments.
 
 1. Follow the codebase's existing documentation conventions. If it uses a
    system such as Javadoc, docstrings, JSDoc, rustdoc, or Go doc comments,
@@ -67,35 +93,50 @@ comments.
    points, non-obvious decisions and invariants, gotchas, and extension
    points. Do not duplicate `design.md`, `README.md`, or obvious code.
 
+Also record the dated review approval and PR number in the main human decisions
+section of `review-notes.md`. After doc updates, run the test and lint commands
+from `design.md` on the feature branch. Maintenance doc-only edits (doc files or
+doc comments, no executable logic or test changes) do not invalidate review
+approval, but both commands must pass. If fixing a failure changes executable
+code or tests, review approval is invalidated; route the fix under Routing and
+run `qstack-review` again.
+
+Commit the explicit doc and `review-notes.md` paths and push to the feature
+branch under `git-workflow`. Capture `git rev-parse HEAD` and pass that commit
+SHA, the PR number, and the PR URL to `qstack-deploy`. Make no further file
+edits in the repo after this push.
+
 ## Routing
 
-After recording human feedback and decisions in `review-notes.md`, route by
+For feedback that keeps review open, record it in `review-notes.md` and route by
 which approved document must change. For mixed feedback, handle the highest
 matching branch first:
 
 1. **`vision.md` must change.** Route to `qstack-vision` to update `vision.md`
    and get explicit human approval, then to `qstack-design` to update or confirm
    `design.md` and get fresh explicit human design approval, then to
-   `qstack-build`.
+   `qstack-build`. Push updates before returning to review.
 2. **Only `design.md` must change.** Route to `qstack-design` to update
    `design.md` and get fresh explicit human design approval, then to
-   `qstack-build`.
+   `qstack-build`. Push updates before returning to review.
 3. **Neither document changes.** Code or tests must change to match approved
    documents, or approved build steps remain. Route directly to `qstack-build`
-   under existing design approval without requiring design sign-off.
+   under existing design approval without design sign-off. Push updates before
+   returning to review.
 
-- Satisfied and ready to ship -> complete maintenance docs, then
-  `qstack-deploy`.
+When Maintenance docs completes and its push succeeds -> `qstack-deploy` with
+the PR number, PR URL, and final pushed HEAD commit SHA.
 
 ## Guardrails
 
 - Require design sign-off when `design.md` changes, not for build-only fixes
   that leave `design.md` unchanged. Vision and design gates remain hard
   boundaries.
-- Review satisfaction before deploy remains a boundary.
+- Review approval alone never merges the PR. Only `qstack-deploy`'s explicit
+  PR close approval merges it.
 - When a problem is visible only in the running app, prefer showing it over
   describing it.
-- Keep review notes actionable and dated so later loops can find prior
-  decisions.
+- Keep review notes actionable and dated. Keep unapproved ideas in their
+  separate section, never mixed with human decisions.
 - Keep maintenance docs short and consistent with the codebase's existing
   documentation style.

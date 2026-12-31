@@ -63,8 +63,9 @@ of one feature.
 
 ## Maintenance docs
 
-Once build and review are complete, add a short documentation pass for future
-agents and the people maintaining the code. Apply
+After explicit human review approval, and before the final feature-branch push
+that goes into PR close, add a short documentation pass for future agents
+and the people maintaining the code. Apply
 [unslop](../skills/unslop/SKILL.md) to this documentation.
 
 Use the codebase's existing documentation system when one applies, such as

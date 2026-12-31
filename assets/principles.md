@@ -14,9 +14,11 @@ vision -> design -> build -> review -> deploy
 - **Design** turns the human-approved vision into a technical design. Vision
   and design are explicit human gates: approve vision before design starts,
   and approve design before build starts.
-- **Build** implements the design in small, testable increments.
-- **Review** runs automated checks and asks the human for direction.
-- **Deploy** is a light, project-specific handoff.
+- **Build** implements the approved design in build slices on a feature branch.
+- **Review** opens or updates the feature PR into its parent branch, runs
+  automated checks, and gets human direction and explicit review approval.
+- **Deploy** closes (merges) the approved PR into its parent branch after
+  explicit close approval, then syncs local parent safely.
 
 After review, route by which approved artifact must change:
 
@@ -29,7 +31,9 @@ After review, route by which approved artifact must change:
   build.
 - Implementation work that leaves both `vision.md` and `design.md` unchanged
   goes back to build under existing design approval.
-- A satisfying result gets short maintenance docs, then goes to deploy.
+- Passing review for handoff requires explicit human review approval. Update
+  maintenance docs, pass test and lint, and push the final feature commit, then
+  enter deploy to get explicit PR close approval and merge the PR.
 
 ## Scope, not user stories
 
@@ -73,18 +77,22 @@ Review has two sides:
 1. **Automated.** Unit tests and linting. Tests do not need to be exhaustive,
    but they should cover the important behavior and edge cases of the current
    increment.
-2. **Human.** The user provides feedback and steers vision or design. This is
-   not formal QA. Formal QA is used only when the project genuinely needs it.
+2. **Human.** The user provides feedback, steers vision or design, and gives
+   explicit review approval for handoff. This is not formal QA. Formal QA is
+   used only when the project genuinely needs it.
 
-Review must make the work visible:
+Review must make the work visible and reviewable:
 
 - run the app or service locally when possible;
 - otherwise provide exact commands for the human to run it locally;
-- use localhost or an existing preview the human can access.
+- use localhost or an existing preview the human can access;
+- give the human the feature PR URL opened or updated into the parent branch.
 
-Publishing a preview or deploying to production requires explicit human
-approval. Review satisfaction alone does not authorize publication or
-deployment.
+Feature branch pushes to the recorded remote are normal loop sync under
+`git-workflow`. Never push directly to the parent branch or force-push.
+Publishing a preview still requires explicit human approval. QStack deploy
+closes the PR by merging it on GitHub; it does not run production deploy
+commands.
 
 ## Writing style
 
@@ -95,8 +103,9 @@ preserving meaning and matching the codebase's tone.
 
 ## Maintenance docs
 
-Once build and review are complete, add a short documentation pass for future
-agents and the people maintaining the code. Fit the codebase's existing
+After explicit human review approval, and before the final feature-branch push
+that goes into PR close, add a short documentation pass for future agents
+and the people maintaining the code. Fit the codebase's existing
 conventions: use its documentation system, such as Javadoc, docstrings, JSDoc,
 rustdoc, or Go doc comments, when one applies. If no such system applies, write
 `agent-docs/<feature-slug>/build.md` next to `design.md`.
@@ -107,9 +116,14 @@ duplicate the design, `README.md`, or obvious implementation details.
 
 ## Deploy
 
-Deploy guidance stays light and project-specific. Most small projects finish by
-merging a feature branch into a feature or main branch. Do not generalize a
-deployment playbook that the project does not need.
+Deploy closes (merges) the feature PR into its recorded parent branch after one
+explicit human close approval naming the PR head commit, parent branch, and
+merge method (`--squash` recommended default per `git-workflow`). After
+verifying the PR is `MERGED` on the remote, fast-forward
+local parent with `git pull --ff-only` and safely clean QStack's local branches
+and worktrees. QStack deploy runs no production deployment commands and never
+pushes directly to parent. Do not generalize CI/CD or release automation the
+project does not need.
 
 ## Code volume and maintainability
 

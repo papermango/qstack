@@ -61,8 +61,9 @@ Give workers self-contained task prompts, not build orchestration or git
 integration instructions.
 
 Workers write only assigned source and test files inside their worktrees. They
-never edit `vision.md`, `design.md`, `review-notes.md`, or `README.md`, dispatch
-subagents, merge branches, or remove worktrees or branches. Each worker runs
+never edit `vision.md`, `design.md`, `review-notes.md`, or `README.md`, never
+push, fetch, or pull, and never dispatch subagents, merge branches, or remove
+worktrees or branches. Each worker runs
 the focused test and lint commands from its prompt plus non-server build checks
 for its slice, and finishes all assigned edits and checks before ending its
 run.
