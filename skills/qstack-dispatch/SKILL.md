@@ -1,32 +1,35 @@
 ---
 name: qstack-dispatch
-description: Dispatch a scoped QStack subagent with the correct model from the model-selection resource. Use when a QStack phase should run in a separate agent, such as design, or when delegating build and review work.
+description: Dispatch a scoped QStack subagent with the correct model from the model-selection resource. Use when a QStack phase policy or explicit user request selects a subagent, such as parallel build items or a requested design drafting subagent.
 ---
 
 # QStack Dispatch
 
-Use this skill whenever a QStack phase should run in a subagent instead of in
-the main thread.
+Use this skill when a QStack phase's own policy calls for a subagent or when the
+user explicitly asks for one.
 
-For isolated parallel work in a Git repository, follow
-[git-workflow](../../assets/git-workflow.md): create a separate worktree and
-task branch for each worker, based on the active feature branch. Pass the
-worker's exact write scope and approved design inputs. The main agent owns
-integration and safe cleanup after the worker finishes; never have workers
-merge into the feature or base branch themselves.
+For build subagent tasks, follow [git-workflow](../../assets/git-workflow.md):
+give each writing subagent its own worktree and task branch based on the active
+feature branch. Pass its exact write scope and inline context excerpts under
+`qstack-build`. Main agent owns integration and safe cleanup after every worker
+in a batch finishes; workers never merge into the feature or base branch
+themselves.
 
 ## Before dispatching
 
 1. Read [model-selection](../../assets/model-selection.md) and choose the role
    and provider.
-2. Apply that resource's availability and version-upgrade policy. Check the
-   live model list, try eligible configured fallbacks first, then resolve the
-   newest available successor when needed. Explain any substitution and use
-   the exact ID returned by the environment. Never invent an ID.
+2. Apply that resource's availability and version-upgrade policy. Resolve the
+   model once per dispatch batch and pass that exact ID to every worker in the
+   batch. Reuse a live-model check and resolved ID already verified in this
+   session unless dispatch fails model availability; otherwise check the live
+   model list once for the batch. Try eligible configured fallbacks first, then
+   resolve the newest available successor when needed. Explain any substitution
+   and use the exact ID returned by the environment. Never invent an ID.
 3. Give the subagent a bounded task:
    - the exact skill or prompt to run;
    - the working directory;
-   - the input artifacts, such as the feature's `vision.md` or `design.md`;
+   - the inputs as exact file paths or inline excerpts of relevant sections;
    - the exact output path and expected format;
    - the files or directories it may write;
    - the `unslop` skill requirement when the subagent writes docs or inline
@@ -55,7 +58,7 @@ Keep the prompt small and precise:
 Run <skill-or-task> in <working-directory>.
 
 Inputs:
-- <path>
+- <exact paths or inline excerpts>
 
 Outputs:
 - <path and expected format>
@@ -75,17 +78,18 @@ for subagent dispatch defaults:
 - **Vision:** main agent, no subagent.
 - **Design:** follow [qstack-design](../qstack-design/SKILL.md) for run location
   and pre-approval review.
-- **Build:** main agent orchestrates and dispatches build subagents for
-  mechanical or parallel work.
+- **Build:** follow [qstack-build](../qstack-build/SKILL.md) for delegation and
+  orchestration.
 - **Review:** main agent, no subagent.
 - **Deploy:** main agent, no subagent.
 
 ## Parallel dispatch
 
 - Give parallel subagents disjoint write scopes.
-- Name exact input and output paths.
+- Give exact input paths or inline excerpts, and exact output paths.
 - Do not let two subagents edit the same file.
-- Integrate returned artifacts locally after workers finish.
+- Integrate task branches locally after every worker in the batch finishes,
+  following `git-workflow` and the phase skill's policy.
 
 ## Guardrails
 

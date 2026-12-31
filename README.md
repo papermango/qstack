@@ -41,16 +41,16 @@ to vision when feedback changes the goal or scope.
 - **Deploy stays light.** Deployment varies too much per project, so this phase
   is deliberately small. Usually it is a merge into a feature or main branch.
 - **Use AI efficiently.** Maximize cache hits, keep canonical artifacts small
-  and stable, and delegate mechanical build work to smaller models or scoped
-  subagents.
+  and stable, and run build slices in build subagents on configured build
+  models by default.
 
 See [assets/principles.md](assets/principles.md) for the full operating
 principles.
 
-For Git repositories, QStack automatically uses short-lived feature branches
-and isolated task worktrees for parallel work, then safely removes its own
-merged branches and worktrees. See
-[assets/git-workflow.md](assets/git-workflow.md) for the policy.
+QStack requires an existing Git repository and never runs `git init`. It uses
+short-lived feature branches and gives each build subagent task its own
+worktree and task branch, then safely removes its own merged branches and
+worktrees. See [assets/git-workflow.md](assets/git-workflow.md) for the policy.
 
 ## Layout
 
@@ -71,7 +71,7 @@ qstack/
 │   ├── qstack-dispatch/     # scoped subagent dispatch and model routing
 │   ├── qstack-vision/       # main-agent scoped intent and boundaries
 │   ├── qstack-design/       # technical design document, inline or via subagent
-│   ├── qstack-build/        # main-agent orchestration plus build subagents
+│   ├── qstack-build/        # main orchestration plus build subagents
 │   ├── qstack-review/       # automated checks plus human feedback
 │   ├── qstack-deploy/       # main-agent project handoff
 │   └── unslop/              # remove AI writing patterns from docs and comments
@@ -86,7 +86,7 @@ qstack/
 | `qstack-dispatch` | Launch scoped subagents with the right model and write boundaries. |
 | `qstack-vision` | Clarify intent, desire, and scope boundaries in the main agent. |
 | `qstack-design` | Turn an explicitly approved vision into a technical design document inline or via subagents. |
-| `qstack-build` | Orchestrate implementation and dispatch build subagents. |
+| `qstack-build` | Implement approved designs through build subagents by default, coordinated by main. |
 | `qstack-review` | Run automated checks, get the app running, collect human direction, and add short maintenance docs. |
 | `qstack-deploy` | Merge or hand off the finished project in the main agent. |
 | `unslop` | Remove AI writing patterns from all QStack docs and inline comments. |

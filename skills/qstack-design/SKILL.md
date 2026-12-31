@@ -81,7 +81,7 @@ specify:
 - the data model or persisted state;
 - public interfaces, routes, or commands;
 - the file and component layout;
-- exact build, run, and test commands;
+- exact build, run, lint, and test commands;
 - implementation steps in the order they should be built.
 
 Read [references/stack-and-strategy.md](references/stack-and-strategy.md) when

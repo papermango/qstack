@@ -5,8 +5,11 @@ isolated without adding a heavyweight Git process.
 
 ## Repository setup
 
-- Apply this workflow only when the target is already a Git repository. Do not
-  initialize Git, fetch, push, stash, reset, or alter remote configuration.
+- QStack requires an existing Git repository. Verify with
+  `git rev-parse --show-toplevel` before creating feature artifacts. If the
+  target is not in a Git repository, stop and tell the user. Never run
+  `git init`, and do not fetch, push, stash, reset, or alter remote
+  configuration.
 - Follow the repository's documented branch and merge conventions. Use its
   configured default/base branch; do not assume `main` if the repo says
   otherwise.
@@ -23,29 +26,44 @@ isolated without adding a heavyweight Git process.
 - Record which branches and worktrees QStack creates. Never remove a branch or
   worktree that predated this QStack run unless the user explicitly asks.
 
-## Parallel tasks
+## Task branches and worktrees
 
-- Give every isolated parallel task its own Git worktree and short-lived branch
-  based on the active feature branch, for example
-  `task/<feature-slug>-<task-slug>`. Do not check out the feature branch in
-  multiple worktrees.
-- Only the main agent integrates task results. Review the task diff and run
-  relevant checks before merging it into the feature branch. Keep each task's
-  changes scoped to its assigned files. Use the repository's normal commit and
-  merge conventions; when Git commits are needed for branch integration,
-  commit only the reviewed task changes on that task branch, never unrelated
-  work or directly to the base branch.
-- Do not remove a task worktree or branch until the task has finished and its
-  changes are integrated successfully. Then remove the clean worktree and
-  delete the local task branch with a normal safe deletion. Do not force-remove
-  a worktree or force-delete an unmerged branch.
-- If a task is cancelled, has uncommitted work, fails integration, or cannot be
-  safely cleaned up, preserve it and ask the human rather than discarding
-  changes. Do not clean up work belonging to another agent that is still
-  running.
-- If the environment cannot provide isolated Git worktrees, serialize the
-  tasks or ask before using a shared checkout; do not pretend separate agents
-  are isolated when they share one worktree.
+- Give every build subagent task its own Git worktree and short-lived branch
+  based on the active feature branch, such as `task/<feature-slug>-<task-slug>`.
+  Create all worktrees in one batch from the same feature branch commit. Do not
+  check out the feature branch in more than one worktree.
+- Only main agent integrates task results. Workers never merge into the feature
+  or base branch and never delete branches or worktrees.
+- Wait for final completion reports from every worker in a batch before merging
+  any of its branches. Never merge or clean a worktree or branch for a worker
+  that is still running.
+- Merge task branches one at a time in a fixed order. For each branch before
+  merging:
+  1. Check Git status and changed file paths. Confirm every change is inside the
+     task's assigned write scope. When commits are needed for integration,
+     commit only the task's scoped changes on the task branch, never unrelated
+     work or commits directly to the base branch.
+  2. Main agent runs the test and lint commands from `design.md` inside the task
+     worktree. Merge only when both pass. Main fixes non-design failures on the
+     task branch within its write set and reruns them, and routes fixes that
+     change `design.md` to `qstack-design`.
+  3. Merge that branch into the feature branch using the repository's merge
+     conventions.
+- After all task branches in the batch merge, main agent runs the test and lint
+  commands from `design.md` and runs or builds the app on the integrated feature
+  branch. Main fixes non-design failures and reruns those checks; route fixes
+  that change `design.md` to `qstack-design`.
+- Remove a task worktree and branch only after the task is integrated and clean
+  and its branch is merged. Use normal safe deletion. Do not force-remove a
+  worktree or force-delete a branch.
+- If a task is cancelled, has unrelated or uncommitted leftover work, fails
+  checks or integration, has merge conflicts, or cannot be cleaned safely,
+  preserve its branch and worktree and ask the human. Do not clean work
+  belonging to another running agent.
+- Git worktrees are required for all build subagent tasks. If worktree creation
+  fails, stop and explain the failure before merging or running more subagent
+  writes. Do not move writers into a shared checkout unless the user explicitly
+  asks for that arrangement.
 
 ## Handoff and cleanup
 

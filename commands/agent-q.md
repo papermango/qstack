@@ -25,7 +25,7 @@ The user invoked this command with: $ARGUMENTS
    policy to write the feature's `agent-docs/<feature-slug>/design.md`.
 6. Wait for the human's explicit approval of the design. Do not dispatch or
    perform any build work until they approve it.
-7. Run `qstack-build` with the main agent orchestrating build subagents.
+7. Run `qstack-build` using its build orchestration policy.
 8. Run `qstack-review`, including automated checks, a runnable app or exact run
    commands, and human direction.
 9. Once review is satisfied, generate short maintenance documentation for

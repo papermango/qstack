@@ -56,8 +56,8 @@ clear.
 - **Vision:** run in the main agent. Do not dispatch a subagent.
 - **Design:** follow the run-location and pre-approval review policy in
   [qstack-design](../qstack-design/SKILL.md).
-- **Build:** the main agent orchestrates. Dispatch build subagents for
-  mechanical or parallel work.
+- **Build:** follow the delegation and orchestration policy in
+  [qstack-build](../qstack-build/SKILL.md).
 - **Review:** run in the main agent. Do not dispatch a subagent.
 - **Deploy:** run in the main agent. Do not dispatch a subagent.
 
@@ -87,10 +87,11 @@ only that phase needs attention.
 
 ## Working rules
 
-- Apply [git-workflow](../../assets/git-workflow.md) automatically when the
-  target repository is a Git repo: establish/reuse the feature branch before
-  creating feature artifacts, and keep branch/worktree cleanup safe and scoped
-  to resources QStack created.
+- Follow [git-workflow](../../assets/git-workflow.md). QStack requires an
+  existing Git repository and stops before creating feature artifacts if the
+  target is not one. Never run `git init`. Establish or reuse the feature branch
+  before creating feature artifacts, and keep branch and worktree cleanup
+  scoped to resources QStack created.
 - Keep artifacts in the paths defined by
   [artifacts](../../assets/artifacts.md).
 - Respect the vision and design gates and get explicit human approval before

@@ -1,7 +1,7 @@
 # QStack AI Usage
 
-Use the main model for decisions and smaller models or subagents for mechanical
-work. The goal is lower cost, better cache hits, and less rework.
+Follow each phase skill's dispatch policy for when subagents are allowed. The
+goal is lower cost, better cache hits, and less rework.
 
 ## Cache discipline
 
@@ -23,7 +23,7 @@ Main model:
 - review verification;
 - user-facing direction and tradeoffs.
 
-Smaller model or scoped subagent:
+Tasks suited to a smaller model when a phase policy delegates them:
 
 - boilerplate and repetitive edits;
 - focused unit tests;
@@ -31,6 +31,9 @@ Smaller model or scoped subagent:
 - file discovery;
 - simple refactors;
 - README and command updates.
+
+Phase skills decide whether delegation happens at all. Follow `qstack-build`'s
+Orchestration policy for build subagents.
 
 For provider-specific model choices, read
 [model-selection.md](model-selection.md). If a selection is blank, inherit the

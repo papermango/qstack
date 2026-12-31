@@ -1,6 +1,6 @@
 ---
 name: qstack-build
-description: Implement an explicitly approved QStack design in small, testable increments. Use only after the design gate passes, and prefer cache-friendly edits plus scoped delegation for mechanical work.
+description: Implement an explicitly approved QStack design in tested build slices. Use only after the design gate passes. Implement slices in build subagents by default, in parallel when at least two slices are independent and ready.
 ---
 
 # QStack Build
@@ -9,22 +9,79 @@ Implement the feature's explicitly approved
 `agent-docs/<feature-slug>/design.md` in small increments. Do not re-plan the
 project in chat; keep the design as the source of truth.
 
+Before building, confirm that the target is inside an existing Git repository
+with `git rev-parse --show-toplevel`. If it is not, stop and tell the user that
+QStack requires a Git repository. Never run `git init`.
+
 Before building, verify that the human explicitly approved the design. If that
 gate has not passed, stop and route to `qstack-design`.
 
 ## Orchestration
 
-- The main agent owns build orchestration and integration.
-- Dispatch build subagents for mechanical or parallel work using
-  `qstack-dispatch`.
-- Give each build subagent a disjoint write scope and exact input/output paths.
-- Do not dispatch the whole build as one opaque subagent unless the scope is
-  naturally isolated.
-- Follow [git-workflow](../../assets/git-workflow.md): use a separate
-  task-branch worktree for each isolated parallel task, integrate and verify
-  its result on the feature branch, then remove the QStack-created task
-  worktree and branch when safely merged. Do not force cleanup or remove
-  resources belonging to another agent.
+Main agent owns build orchestration, integration, merge and non-design check
+fixes, and shared documentation. Build slices run in build subagents by default
+on the configured build model.
+
+Two build slices can run in parallel only when both conditions hold:
+
+- Neither needs code, files, or generated output from the other. All inputs
+  each slice needs already exist on the current feature branch.
+- Main can name an exact write file set for each slice before dispatch, and the
+  sets do not overlap. Include manifests, lockfiles, config files, and generated
+  registries. Two slices that write the same file cannot run in parallel.
+
+Group ready independent slices into parallel batches of two or more workers,
+with one coherent build slice or a few tightly related steps per worker. Do not
+split work into tiny per-file tasks just to add workers. When only one slice is
+ready to build, dispatch one build subagent and let it finish before starting
+the next slice. Give the whole build to one subagent only if the user explicitly
+asks.
+
+Main implements a slice inline instead of dispatching only when the user asks
+main to build inline, or when all of these carve-out conditions hold:
+
+- The slice edits exactly one file.
+- Main already read that file in this session.
+- The slice changes no public interfaces, routes, or commands, adds or changes
+  no dependencies, and needs no edit to `design.md`.
+
+For each batch, follow [git-workflow](../../assets/git-workflow.md) to create
+one worktree and task branch per worker from the same current feature branch
+commit. Set each worker's working directory to its worktree and give it the
+exact write paths allowed inside that worktree.
+
+Main already holds `vision.md` and `design.md` in context, so write the needed
+excerpts directly into each worker's starting prompt. Include from `vision.md`
+the relevant intent, boundaries, non-goals, and definition of done items for
+the slice. Include from `design.md` the assigned steps, relevant architecture
+and file layout details, data model or public interface contracts the slice
+touches, and the exact focused test and lint commands. Tell workers not to read
+`vision.md` or `design.md` and to report a blocker if the prompt lacks context.
+Give workers self-contained task prompts, not build orchestration or git
+integration instructions.
+
+Workers write only assigned source and test files inside their worktrees. They
+never edit `vision.md`, `design.md`, `review-notes.md`, or `README.md`, dispatch
+subagents, merge branches, or remove worktrees or branches. Each worker runs
+the focused test and lint commands from its prompt plus non-server build checks
+for its slice, and finishes all assigned edits and checks before ending its
+run.
+
+Require each worker's final response to contain only:
+
+- Changed file paths, as exact paths.
+- Checks run and pass or fail for each command.
+- Blockers, stated as none or with failing test names and key error lines.
+
+Do not ask workers for full diffs or raw test logs. List expected source and
+test file paths as file outputs in the dispatch prompt and the fields above as
+the response format. Main inspects Git status and failure output directly when
+a check fails or a merge conflicts. Main waits for
+final reports from every worker in the batch before integrating under
+`git-workflow`. Never treat a subagent handle or partial message as completion.
+Main does not implement delegated slices or edit worker worktrees while the
+batch runs. After integration, main applies step 6 of the Increment loop on the
+feature branch if shared docs need updates.
 
 ## Writing
 
@@ -35,7 +92,9 @@ gate has not passed, stop and route to `qstack-design`.
 
 ## Increment loop
 
-For each implementation step:
+Main runs this loop only for slices built inline under Orchestration. Delegated
+slices are implemented and checked in worker worktrees and verified on the
+feature branch under `git-workflow`. For each inline implementation step:
 
 1. Choose the smallest coherent slice from the design.
 2. Implement it with the fewest files and abstractions needed.
@@ -54,12 +113,10 @@ For each implementation step:
 
 ## AI efficiency
 
-- Follow [ai-usage](../../assets/ai-usage.md).
-- Delegate boilerplate, file discovery, tests, lint fixes, and simple refactors
-  to smaller models or scoped subagents.
-- Give each delegated task exact paths, a bounded scope, and a clear expected
-  output.
-- Keep parallel workers on disjoint files.
+- Follow [ai-usage](../../assets/ai-usage.md) for model choice and context
+  reuse. Build subagent dispatch follows Orchestration only.
+- Give each delegated task exact input and write paths and a clear expected
+  report.
 
 ## Routing
 
