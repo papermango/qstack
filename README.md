@@ -244,7 +244,7 @@ their parent branch only after explicit human close approval. Creating CI
 pipelines, managing repository environments, and production deploy commands
 are outside its scope.
 
-See [CHANGELOG.md](CHANGELOG.md) for the v1.0 release notes.
+See [CHANGELOG.md](CHANGELOG.md) for the v2.0.0 release notes.
 
 ## License
 
