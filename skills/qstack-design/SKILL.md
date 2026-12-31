@@ -11,19 +11,65 @@ rework.
 
 ## Run location
 
-- If the design is sufficiently small, the main agent writes it inline.
-- If the design is not small, first ask the user whether they want to apply EGM
-  to the design doc. Then use `qstack-dispatch` to launch:
-  - a design subagent using the current provider's phase-specific model from
-    [model-selection](../../assets/model-selection.md);
-  - a fresh review subagent using the review subagent model.
-- If the user opts into EGM, run the feature's `design.md` through the
-  available EGM plugin or skill before asking for approval. If EGM is not
-  available, say so and continue with the normal QStack review.
+The main agent writes `design.md` inline by default. Design size, complexity,
+and estimated document length do not change the run location.
 
-If you are already inside the dispatched design subagent, continue below.
+Dispatch a `qstack-design` drafting subagent through `qstack-dispatch` only when
+the user explicitly asks for a design drafting subagent. Use the `qstack-design`
+subagent model from [model-selection](../../assets/model-selection.md). Give the
+subagent `vision.md`, the exact `design.md` output path, permission to write only
+`design.md`, and the `unslop` requirement.
+
+Wait for the drafting subagent to finish and verify that `design.md` exists. Do
+not edit `design.md` while the subagent is writing it. Inspect the returned draft
+and resolve with the user any decisions the subagent returned for human choice
+before pre-approval review.
+
+If you are inside the dispatched drafting subagent, follow Outcomes and steps 1
+through 4 of Process to write `design.md`. Return any decision that needs the
+human to choose to the main agent in your final response instead of asking the
+human directly. Do not run EGM, dispatch subagents, or ask for human approval.
+The main agent owns pre-approval review and the design gate.
 
 Apply [unslop](../unslop/SKILL.md) to `design.md` and later design updates.
+
+## Pre-approval review
+
+Pre-approval review has two modes. Never dispatch a design review subagent.
+
+### Human review alone
+
+Human review alone is the default mode. Do not run EGM and do not dispatch a
+review subagent. Proceed to the Design gate when `design.md` and any user
+decisions from Process are ready.
+
+### EGM plus human review
+
+Use this mode only when the user explicitly asks for EGM. Do not prompt the user
+to opt in, and do not start EGM from design size, complexity, or perceived risk.
+The user may request EGM before drafting or during pre-approval review before
+design approval is given.
+
+1. Confirm that the draft `design.md` is complete. Resolve open scope or product
+   tradeoffs with the user first so EGM reviews a settled draft.
+2. Check whether an EGM plugin or skill is available in the current environment.
+   If none is available, or EGM fails to run, tell the user and ask them to
+   choose either continuing with human review alone or pausing before the
+   approval handoff until EGM is available. Follow their choice. Do not
+   substitute another reviewer or `qstack-review` without explicit direction.
+3. Invoke the available EGM plugin or skill and follow its instructions for
+   reviewing `design.md`. Provide the approved `vision.md` as scope context as
+   its interface allows.
+4. Treat EGM output as review input, not approval. If EGM edits `design.md`,
+   inspect the changes. If EGM returns recommendations, apply technical
+   corrections consistent with `vision.md` and its non-goals, and keep product
+   tradeoffs visible for the human. Route scope or goal changes to
+   `qstack-vision` instead of folding them into `design.md` silently.
+5. Summarize briefly for the human what EGM changed or left unresolved. Proceed
+   to the Design gate.
+
+If EGM runs after design approval or changes `design.md` after approval, require
+fresh explicit design approval before build.
 
 ## Outcomes
 
@@ -50,7 +96,8 @@ packages from package managers over rolling your own implementation.
    not as a chat dump.
 4. When a decision has more than one reasonable answer, present the tradeoffs
    briefly and let the human choose. Decide obvious mechanical details yourself.
-5. Ask the human to approve the design before handing off to `qstack-build`.
+5. Complete the selected mode in Pre-approval review, then ask the human to
+   approve the design before handing off to `qstack-build`.
 
 ## Design gate
 

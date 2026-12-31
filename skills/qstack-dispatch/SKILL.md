@@ -69,20 +69,17 @@ Model override, if supported:
 
 ## Phase defaults
 
-Use the phase overrides in `assets/model-selection.md` first. When no override
-exists, use the stage policy:
+Resolve model IDs from `assets/model-selection.md`. Use the stage policy below
+for subagent dispatch defaults:
 
 - **Vision:** main agent, no subagent.
-- **Design:** main agent when sufficiently small; otherwise dispatch a design
-  subagent and a fresh review subagent.
+- **Design:** follow [qstack-design](../qstack-design/SKILL.md) for run location
+  and pre-approval review.
 - **Build:** main agent orchestrates and dispatches build subagents for
   mechanical or parallel work.
 - **Review:** fresh review subagent, unless the build was small enough for the
   build subagent to review its own work.
 - **Deploy:** main agent, no subagent.
-- **EGM switch:** when design is not small, ask the user whether they want EGM
-  applied to the design doc. If they opt in, run the design through the
-  available EGM plugin or skill.
 
 ## Parallel dispatch
 

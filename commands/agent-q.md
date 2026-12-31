@@ -21,11 +21,8 @@ The user invoked this command with: $ARGUMENTS
    `agent-docs/<feature-slug>/vision.md`.
 4. Wait for the human's explicit approval of the vision. Do not start design
    until they approve it.
-5. Run `qstack-design` using the current dispatch policy:
-   - small design: main agent writes it inline;
-   - non-small design: ask whether to apply EGM, then dispatch the design
-     subagent and fresh review subagent.
-   Write the feature's `agent-docs/<feature-slug>/design.md`.
+5. Run `qstack-design` and follow its run-location and pre-approval review
+   policy to write the feature's `agent-docs/<feature-slug>/design.md`.
 6. Wait for the human's explicit approval of the design. Do not dispatch or
    perform any build work until they approve it.
 7. Run `qstack-build` with the main agent orchestrating build subagents.

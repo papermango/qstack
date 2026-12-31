@@ -54,19 +54,13 @@ clear.
 ## Stage dispatch
 
 - **Vision:** run in the main agent. Do not dispatch a subagent.
-- **Design:** run in the main agent when the design is sufficiently small.
-  Otherwise use `qstack-dispatch` to launch a design subagent and a fresh
-  review subagent.
+- **Design:** follow the run-location and pre-approval review policy in
+  [qstack-design](../qstack-design/SKILL.md).
 - **Build:** the main agent orchestrates. Dispatch build subagents for
   mechanical or parallel work.
 - **Review:** run in a fresh review subagent unless the build was so small that
   the build subagent can review its own work.
 - **Deploy:** run in the main agent. Do not dispatch a subagent.
-
-When design is not small, ask the user whether they want to apply EGM to the
-feature's design doc. If they opt in, run that `design.md` through the
-available EGM plugin or skill before asking for approval. If EGM is not
-available, say so and continue with the normal QStack review.
 
 ## Gates
 

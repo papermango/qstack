@@ -12,8 +12,8 @@ environment.
     user-facing tradeoffs.
   - **Build subagent:** mechanical implementation, focused tests, lint fixes,
     file discovery, boilerplate, and simple refactors.
-  - **Review subagent:** an independent pass over a design or diff when fresh
-    context is useful.
+  - **Review subagent:** an independent pass over a diff when fresh context is
+    useful.
 - Prefer smaller or faster models for build subagents.
 - A blank selection means "inherit the current model." Fill in an explicit
   model only when the default is not the right choice.
@@ -56,11 +56,9 @@ environment.
 
 ### Phase-specific subagent overrides
 
-- `qstack-design` subagent: use `gpt-6.2-sol` when the design is too large for
-  the main agent to write inline. Escalate to `gpt-6.3-astra` only for complex
-  design.
-- `qstack-design` review agent: use the review subagent default unless the user
-  opts into an EGM review when prompted.
+- `qstack-design` subagent: use `gpt-6.2-sol` whenever a `qstack-design`
+  subagent is dispatched, unless the user explicitly requests a different
+  model.
 
 ### Build subagent
 
@@ -132,10 +130,9 @@ opencode-go/subq-savant-1.5
 
 ### Phase-specific subagent overrides
 
-- `qstack-design` subagent: dispatch with `opencode-go/gpt-6-luna` only when
-  the design is too large for the main agent to write inline.
-- `qstack-design` review agent: use the review subagent default unless the user
-  opts into an EGM review when prompted.
+- `qstack-design` subagent: use `opencode-go/gpt-6-luna` whenever a
+  `qstack-design` subagent is dispatched, unless the user explicitly requests a
+  different model.
 
 ### Build subagent
 
